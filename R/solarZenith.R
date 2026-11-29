@@ -112,7 +112,7 @@ hour_angle_seq <- \(sslat, sza, ...) {
     yes = 2*pi, # summer of Northern Hemisphere
     no = - 2*pi # winter of Northern Hemisphere
   )  |>
-    seq(
+    seq.int(
       from = 0, # from sub-solar point
       to = _, 
       ...

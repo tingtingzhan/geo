@@ -222,10 +222,12 @@ add_iata <- \(
       x = lon, y = lat, text = marker_text,
       marker = list(color = col),
       hoverinfo = 'text', 
+      hoverlabel = list(font = col, bordercolor = col)
+    ) |>
+    layout(
       hoverlabel = list(
         align = 'center',
-        bgcolor = 'white', font = col,
-        bordercolor = col # default 'black' 
+        bgcolor = 'white'
       )
     )
   

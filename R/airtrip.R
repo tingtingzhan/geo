@@ -141,14 +141,14 @@ add_airtrip <- \(
   d <- airtrip_data(x)
   
   map |>
-    add_iata(x = x, ...) |>
+    add_iata(x = x, ...) |> # contains plotly::layout
     add_text(
       data = d,
       x = ~ jitter(lon), y = ~ jitter(lat), 
       text = ~ text, frame = ~ time,
       hovertext = ~ hovertext,
       hoverinfo = 'text', 
-      hoverlabel = ~ list(bgcolor = 'white', font = color, bordercolor = color)
+      hoverlabel = ~ list(font = color, bordercolor = color)
     )
   
 }

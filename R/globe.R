@@ -94,7 +94,7 @@ add_sunmoon <- \(
       customdata = ~ label,
       frame = if (n > 1L) ~ time, # else NULL
       hovertemplate = '%{customdata}: (%{lon:.3f}\u00b0, %{lat:.3f}\u00b0)<extra></extra>',
-      hoverlabel = ~ list(bgcolor = 'white', font = color, bordercolor = color)
+      hoverlabel = ~ list(font = color, bordercolor = color)
     ) |>
     add_text( # Sub-Lunar Point
       data = subLunarPoint(time = time),
@@ -102,7 +102,7 @@ add_sunmoon <- \(
       customdata = ~ label,
       frame = if (n > 1L) ~ time, # else NULL
       hovertemplate = '%{customdata}: (%{lon:.3f}\u00b0, %{lat:.3f}\u00b0)<extra></extra>',
-      hoverlabel = ~ list(bgcolor = 'white', font = color, bordercolor = color)
+      hoverlabel = ~ list(font = color, bordercolor = color)
     ) |>
     add_paths( # ecliptic
       data = time |>
@@ -132,7 +132,7 @@ add_sunmoon <- \(
       frame = if (n > 1L) ~ time, # else NULL
       marker = ~ list(color = color),
       hovertemplate = '%{text}\nLon: %{lon:.3f}\u00b0\n%{customdata}<extra></extra>',
-      hoverlabel = ~ list(bgcolor = 'white', font = color, bordercolor = color)
+      hoverlabel = ~ list(font = color, bordercolor = color)
     ) |>
     add_markers( # lunar vs. Equator
       data = time |>
@@ -143,7 +143,7 @@ add_sunmoon <- \(
       frame = if (n > 1L) ~ time, # else NULL
       marker = ~ list(color = color),
       hovertemplate = '%{text}\nLon: %{lon:.3f}\u00b0\n%{customdata}<extra></extra>',
-      hoverlabel = ~ list(bgcolor = 'white', font = color, bordercolor = color)
+      hoverlabel = ~ list(font = color, bordercolor = color)
     ) |>
     add_markers( # ecliptic vs. lunar
       data = time |>
@@ -154,11 +154,14 @@ add_sunmoon <- \(
       frame = if (n > 1L) ~ time, # else NULL
       marker = ~ list(color = color),
       hovertemplate = '%{text}\n(%{lon:.3f}\u00b0, %{lat:.3f}\u00b0)\n%{customdata}<extra></extra>',
-      hoverlabel = ~ list(bgcolor = 'white', font = color, bordercolor = color)
+      hoverlabel = ~ list(font = color, bordercolor = color)
     ) |>
     layout(
-      title = time |>
-        format(usetz = TRUE)
+      title = if (n > 1L) {
+        time |>
+          format(usetz = TRUE)
+      }, # else NULL
+      hoverlabel = ~ list(bgcolor = 'white')
     )
   
 }
@@ -176,7 +179,7 @@ add_TropicPolar <- \(
   ...
 ) {
   
-  lon <- seq(from = -180, to = 180, length.out = 501L) # not great circle!!
+  lon <- seq.int(from = -180, to = 180, length.out = 501L) # not great circle!!
   path_line <- list(color = toRGB('gray85'), width = .5, dash = 'dot')
   
   obliquity <- celestialDegree(time)$obliquity
@@ -198,8 +201,8 @@ add_TropicPolar <- \(
       x = lon, y = - obliquity, 
       line = path_line, hoverinfo = 'none'
     ) |>
-    add_paths( # Equator
-      x = lon, y = 0, 
+    add_paths( # Equator (is great circle)
+      x = seq.int(from = -180, to = 180, length.out = 4L), y = 0, 
       line = path_line, hoverinfo = 'none'
     )
 }
@@ -217,7 +220,7 @@ add_meridian <- \(
   map = globe()
 ) {
   
-  lat <- seq(from = -90, to = 90, length.out = 3L)
+  lat <- seq.int(from = -90, to = 90, length.out = 3L)
   path_line <- list(color = toRGB('gray85'), width = .5, dash = 'dot')
   
   map |>
