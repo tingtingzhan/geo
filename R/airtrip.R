@@ -61,25 +61,15 @@ airtrip.data.frame <- \(x) {
 #' @export
 print.airtrip <- \(x, ...) {
   
-  NextMethod()
+  NextMethod() # [print.iata()]
   
   x |>
-    plot.airtrip() |>
+    add_airtrip(x = _) |>
     print()
   
   return(invisible())
   
 }
-
-
-#' @export
-plot.airtrip <- \(x, ...) {
-  add_airtrip(x = x, ...)
-}
-
-
-
-
 
 
 
@@ -150,3 +140,7 @@ add_airtrip <- \(
     )
   
 }
+
+
+#' @export
+plot.airtrip <- \(x, ...) add_airtrip(x = x, ...)

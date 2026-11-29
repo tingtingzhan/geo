@@ -122,10 +122,6 @@ print.iata <- \(x, ...) {
 
 
 
-
-
-
-
 #' @export
 print.iatalist <- \(x, ...) {
   
@@ -144,8 +140,8 @@ print.iatalist <- \(x, ...) {
     cat()
   
   x |> 
-    plot.iatalist() |> 
-    print() # ?htmlwidgets:::print.htmlwidget
+    add_iatalist(x = _) |> 
+    print()
   
 }
 
@@ -155,16 +151,6 @@ print.iatalist <- \(x, ...) {
 
 
 
-#' @export
-plot.iatalist <- \(x, ...) {
-  add_iatalist(x = x, ...)
-}
-
-
-#' @export
-plot.iata <- \(x, ...) {
-  add_iata(x = x, ...)
-}
 
 
 
@@ -252,3 +238,10 @@ add_iatalist <- \(
 
 
 
+
+#' @export
+plot.iatalist <- \(x, ...) add_iatalist(x = x, ...)
+
+
+#' @export
+plot.iata <- \(x, ...) add_iata(x = x, ...)
