@@ -1,4 +1,10 @@
 
+# tzh is not very sure about
+# ?plotly::add_sf
+# as of as.Date('2026-11-29')
+# i.e., packageDate('plotly') # 2026-07-21
+
+
 
 #' @title The Earth with Various Layers
 #' 
@@ -32,7 +38,7 @@ add_twilight <- \(
         lapply(FUN = twilightPolygons, ...) |>
         do.call(what = 'rbind.data.frame', args = _),
       x = ~ lon, y = ~ lat, 
-      frame = if (n > 1L) ~ time, # else NULL
+      frame = ~ time, # len1(time) suppressed
       line = list(width = 0), fillcolor = ~ fillcolor,
       hoverinfo = 'none'
     )
@@ -58,7 +64,7 @@ add_solarZenith <- \(
         lapply(FUN = solarZenithPolygon, ...) |>
         do.call(what = 'rbind.data.frame', args = _),
       x = ~ lon, y = ~ lat, 
-      frame = if (n > 1L) ~ time, # else NULL
+      frame = ~ time, # len1(time) suppressed
       line = list(width = 0), fillcolor = 'rgba(0, 0, 0, .051)',
       hoverinfo = 'none'
     )
@@ -92,7 +98,7 @@ add_sunmoon <- \(
       data = subSolarPoint(time = time),
       x = ~ lon, y = ~ lat, text = ~ text,
       customdata = ~ label,
-      frame = if (n > 1L) ~ time, # else NULL
+      frame = ~ time, # len1(time) suppressed
       hovertemplate = '%{customdata}: (%{lon:.3f}\u00b0, %{lat:.3f}\u00b0)<extra></extra>',
       hoverlabel = ~ list(font = color, bordercolor = color)
     ) |>
@@ -100,7 +106,7 @@ add_sunmoon <- \(
       data = subLunarPoint(time = time),
       x = ~ lon, y = ~ lat, text = ~ text,
       customdata = ~ label,
-      frame = if (n > 1L) ~ time, # else NULL
+      frame = ~ time, # len1(time) suppressed
       hovertemplate = '%{customdata}: (%{lon:.3f}\u00b0, %{lat:.3f}\u00b0)<extra></extra>',
       hoverlabel = ~ list(font = color, bordercolor = color)
     ) |>
@@ -109,7 +115,7 @@ add_sunmoon <- \(
         lapply(FUN = eclipticPolygon) |>
         do.call(what = 'rbind.data.frame', args = _),
       x = ~ lon, y = ~ lat,
-      frame = if (n > 1L) ~ time, # else NULL
+      frame = ~ time, # len1(time) suppressed
       line = ~ list(color = color, dash = 'dot', width = .5),
       line = ~ list(dash = 'dot', width = .5),
       hoverinfo = 'none'
@@ -119,7 +125,7 @@ add_sunmoon <- \(
         lapply(FUN = lunarOrbitPolygon) |>
         do.call(what = 'rbind.data.frame', args = _),
       x = ~ lon, y = ~ lat,
-      frame = if (n > 1L) ~ time, # else NULL
+      frame = ~ time, # len1(time) suppressed
       line = ~ list(color = color, dash = 'dot', width = .5),
       hoverinfo = 'none'
     ) |>
@@ -129,7 +135,7 @@ add_sunmoon <- \(
         do.call(what = 'rbind.data.frame', args = _),
       x = ~ lon, y = 0, text = ~ text,
       customdata = ~ incl,
-      frame = if (n > 1L) ~ time, # else NULL
+      frame = ~ time, # len1(time) suppressed
       marker = ~ list(color = color),
       hovertemplate = '%{text}\nLon: %{lon:.3f}\u00b0\n%{customdata}<extra></extra>',
       hoverlabel = ~ list(font = color, bordercolor = color)
@@ -140,7 +146,7 @@ add_sunmoon <- \(
         do.call(what = 'rbind.data.frame', args = _),
       x = ~ lon, y = 0, text = ~ text,
       customdata = ~ incl,
-      frame = if (n > 1L) ~ time, # else NULL
+      frame = ~ time, # len1(time) suppressed
       marker = ~ list(color = color),
       hovertemplate = '%{text}\nLon: %{lon:.3f}\u00b0\n%{customdata}<extra></extra>',
       hoverlabel = ~ list(font = color, bordercolor = color)
@@ -151,16 +157,14 @@ add_sunmoon <- \(
         do.call(what = 'rbind.data.frame', args = _),
       x = ~ lon, y = ~ lat, text = ~ text,
       customdata = ~ incl,
-      frame = if (n > 1L) ~ time, # else NULL
+      frame = ~ time, # len1(time) suppressed
       marker = ~ list(color = color),
       hovertemplate = '%{text}\n(%{lon:.3f}\u00b0, %{lat:.3f}\u00b0)\n%{customdata}<extra></extra>',
       hoverlabel = ~ list(font = color, bordercolor = color)
     ) |>
     layout(
-      title = if (n > 1L) {
-        time |>
-          format(usetz = TRUE)
-      }, # else NULL
+      title = time |>
+        format(usetz = TRUE), # multi-`time` suppressed
       hoverlabel = ~ list(bgcolor = 'white')
     )
   

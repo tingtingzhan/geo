@@ -1,8 +1,6 @@
 
 
 # @param sza \link[base]{double} scalar, the solar zenith angle (SZA) \eqn{\theta_z} in radius
-
-
 # @importFrom Rfast colMins colMaxs # \CRANpkg{RcppParallel} kills \CRANpkg{shiny}
 #' @importFrom matrixStats colMins colMaxs
 solarZenithPolygon <- \(

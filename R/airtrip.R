@@ -74,9 +74,7 @@ print.airtrip <- \(x, ...) {
 
 #' @export
 plot.airtrip <- \(x, ...) {
-  
   add_airtrip(x = x, ...)
-
 }
 
 
@@ -87,7 +85,7 @@ plot.airtrip <- \(x, ...) {
 
 
 #' @importFrom sf st_coordinates
-airtrip_data <- \(x) {
+airtrip_SharedData <- \(x) {
   
   tm <- list(x[['arrival']], x[['departure']]) |>
     lapply(FUN = as.POSIXlt.POSIXct, tz = 'UTC') |>
@@ -138,7 +136,7 @@ add_airtrip <- \(
   ...
 ) {
   
-  d <- airtrip_data(x)
+  d <- airtrip_SharedData(x)
   
   map |>
     add_iata(x = x, ...) |> # contains plotly::layout

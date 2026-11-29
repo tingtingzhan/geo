@@ -155,22 +155,37 @@ print.iatalist <- \(x, ...) {
 
 
 
-#' @importFrom scales pal_hue
 #' @export
-plot.iatalist <- \(
-    x, 
-    ..., 
-    col = pal_hue()(n = length(x)),
-    map = add_TropicPolar()
-) {
+plot.iatalist <- \(x, ...) {
+  add_iatalist(x = x, ...)
+}
+
+
+#' @export
+plot.iata <- \(x, ...) {
+  add_iata(x = x, ...)
+}
+
+
+
+iata_SharedData <- \(x) {
   
-  p <- map
-  for (i in seq_along(x)) {
-    p <- plot.iata(x = x[[i]], map = p, col = col[i], ...)
-  }
-  return(p)
+  coords <- x |>
+    st_coordinates()
+  n <- dim(coords)[1L]
+  if (n <= 1L) stop('wont happen')
+  
+  data.frame(
+    lon = coords[,1L],
+    lat = coords[,2L],
+    text = x |>
+      distGeo_(nm = ~ iata) |>
+      format.distGeo() |>
+      sprintf(fmt = '%s\n%s', x$shortnm, . = _)
+  )
   
 }
+
 
 
 
@@ -179,14 +194,6 @@ plot.iatalist <- \(
 # @param col \link[base]{character} scalar
 # @references 
 # \url{https://plotly.com/r/lines-on-maps/}
-#' @export
-plot.iata <- \(x, ...) {
-  add_iata(x = x, ...)
-}
-
-
-
-
 #' @importFrom plotly add_markers add_segments
 #' @importFrom sf st_coordinates
 #' @importFrom scales pal_hue
@@ -197,29 +204,20 @@ add_iata <- \(
   ...
 ) {
   
-  coords <- x |>
-    st_coordinates()
-  lon <- coords[,1L]
-  lat <- coords[,2L]
-  
-  n <- dim(coords)[1L]
-  if (n <= 1L) stop('wont happen')
-  sq1 <- seq_len(n-1L)
-  sq2 <- seq_len(n)[-1L]
-  
-  marker_text <- x |>
-    distGeo_(nm = ~ iata) |>
-    format.distGeo() |>
-    sprintf(fmt = '%s\n%s', x$shortnm, . = _)
+  d <-iata_SharedData(x)
+  nr <- nrow(d)
+  sq1 <- seq_len(nr-1L)
+  sq2 <- seq_len(nr)[-1L]
   
   map |>
     add_segments(
-      x = lon[sq1], xend = lon[sq2],
-      y = lat[sq1], yend = lat[sq2],
+      data = d,
+      x = ~ lon[sq1], xend = ~ lon[sq2],
+      y = ~ lat[sq1], yend = ~ lat[sq2],
       line = list(color = col)
     ) |> 
     add_markers(
-      x = lon, y = lat, text = marker_text,
+      x = ~ lon, y = ~ lat, text = ~ text,
       marker = list(color = col),
       hoverinfo = 'text', 
       hoverlabel = list(font = col, bordercolor = col)
@@ -233,6 +231,24 @@ add_iata <- \(
   
 }
 
+
+#' @importFrom scales pal_hue
+add_iatalist <- \(
+  map = add_TropicPolar(),
+  x, 
+  col = pal_hue()(n = n),
+  ...
+) {
+  
+  n <- length(x)
+  
+  for (i in seq_len(n)) {
+    map <- map |>
+      add_iata(x = x[[i]], col = col[i], ...)
+  }
+  return(map)
+  
+}
 
 
 
