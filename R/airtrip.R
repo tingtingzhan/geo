@@ -28,28 +28,6 @@ airtrip.data.frame <- \(x) {
     iata_int() |>
     merge(y = x, by = 'iata') # sf:::merge.sf
   
-  fmt_tz <- \(x, tz) {
-    as.POSIXlt.character(x = x, tz = tz) |>
-      format.POSIXlt(usetz = TRUE)
-  }
-  
-  z$departure_text <- mapply(FUN = fmt_tz, x = z[['departure']], tz = z[['tz']], SIMPLIFY = TRUE) |>
-    sprintf(fmt = 'Departure\n%s')
-  z$arrival_text <- mapply(FUN = fmt_tz, x = z[['arrival']], tz = z[['tz']], SIMPLIFY = TRUE) |>
-    sprintf(fmt = 'Arrival\n%s')
-  
-  z$departure <- mapply(
-    FUN = as.POSIXct.default, SIMPLIFY = TRUE,
-    #FUN = as.POSIXlt.character,
-    x = z[['departure']], tz = z[['tz']]
-  )# |> 
-  #  vapply(FUN = as.POSIXct.POSIXlt, FUN.VALUE = NA_real_, USE.NAMES = TRUE) # verified correct
-  
-  z$arrival <- mapply(
-    FUN = as.POSIXct.default, SIMPLIFY = TRUE,
-    x = z[['arrival']], tz = z[['tz']]
-  )
-  
   class(z) <- c('airtrip', 'iata', class(z))
   return(z)
   
@@ -77,20 +55,16 @@ print.airtrip <- \(x, ...) {
 #' @importFrom sf st_coordinates
 airtrip_SharedData <- \(x) {
   
-  utc <- list(x[['arrival']], x[['departure']]) |>
-    lapply(FUN = as.POSIXlt.POSIXct, tz = 'UTC') |>
-    c(list(f = c)) |>
-    do.call(what = 'Map', args = ) |>
-    do.call(what = 'c', args = _) |>
-    na.omit.POSIXlt()
+  # raw time from user input
+  time <- Map(f = c, x[['arrival']], x[['departure']]) |>
+    unlist(use.names = FALSE)
+  id <- !is.na(time)
   
-  id <- attr(utc, which = 'na.action', exact = TRUE)
+  tz <- x[['tz']] |>
+    rep(each = 2L)
   
-  hovertext <- list(x[['arrival_text']], x[['departure_text']]) |>
-    c(list(f = c)) |>
-    do.call(what = 'Map', args = ) |>
-    unname() |> # friendlier to human eyes
-    do.call(what = 'c', args = _)
+  hovertext <- c('Arrival', 'Departure') |>
+    rep(times = nrow(x))
   
   airplane <- c(
     '\U1f6ec', # Airplane Arrival
@@ -105,15 +79,23 @@ airtrip_SharedData <- \(x) {
   lat <- coords[,2L] |>
     rep(each = 2L)
   
-  data.frame(
-    lon = lon[-id], lat = lat[-id], 
-    text = airplane[-id],
-    hovertext = hovertext[-id],
-    utc = utc,
-    color = 'royalblue', # to match the color of '\U1f6ec' and '\U1f6eb'
-    time = utc |>
-      format(usetz = TRUE)
+  local_time <- mapply(
+    FUN = as.POSIXlt.character, SIMPLIFY = FALSE,
+    x = time[id], tz = tz[id]
+  ) |>
+    unname() # |>
+  #  do.call(what = 'c', args = _) # nah! will convert to same `tz`!!
+  
+  z <- data.frame(
+    lon = lon[id], lat = lat[id], 
+    text = airplane[id],
+    hovertext = hovertext[id],
+    time = local_time |>
+      vapply(FUN = format, usetz = TRUE, FUN.VALUE = NA_character_),
+    color = 'royalblue' # to match the color of '\U1f6ec' and '\U1f6eb'
   )
+  attr(z, which = 'local_time') <- local_time
+  return(z)
   
 }
 
@@ -121,12 +103,14 @@ airtrip_SharedData <- \(x) {
 
 #' @importFrom plotly add_text
 add_airtrip <- \(
-  map = add_twilight(time = d[['utc']]),
+  map = add_twilight(time = local_time),
   x, 
   ...
 ) {
   
   d <- airtrip_SharedData(x)
+  local_time <- d |>
+    attr(which = 'local_time', exact = TRUE)
   
   map |>
     add_iata(x = x, ...) |> # contains plotly::layout

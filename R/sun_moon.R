@@ -15,7 +15,7 @@ subSolarPoint <- \(time = Sys.time(), ...) {
           .wrap(a = 180) ,
         lat = sun_delta,
         time = time |>
-          format(usetz = TRUE),
+          vapply(FUN = format, usetz = TRUE, FUN.VALUE = NA_character_),
         text = '\u2600\ufe0f', # sun emoji
         label = 'Sun',
         color = 'darkorange'
@@ -33,7 +33,8 @@ subSolarPoint <- \(time = Sys.time(), ...) {
 subLunarPoint <- \(time = Sys.time(), ...) {
   
   mA <- time |>
-    as.POSIXct(tz = 'UTC') |>
+    lapply(FUN = as.POSIXct, tz = 'UTC') |>
+    do.call(what = 'c', args = _) |>
     moonAngle(t = _, longitude = 0, latitude = 0)
   # Important!!
   # mA$illuminatedFraction: does not tell wane vs. wax!!
@@ -50,7 +51,7 @@ subLunarPoint <- \(time = Sys.time(), ...) {
       .wrap(a = 180),
     lat = mA$declination,
     time = time |>
-      format(usetz = TRUE),
+      vapply(FUN = format, usetz = TRUE, FUN.VALUE = NA_character_),
     text = moonEmoji(time = time),
     label = 'Moon',
     color = 'cornflowerblue'
@@ -65,7 +66,9 @@ subLunarPoint <- \(time = Sys.time(), ...) {
 moonEmoji <- \(time = Sys.time(), ...) {
   
   time |>
-    as.Date() |>
+    #as.Date() |>
+    lapply(FUN = as.Date) |>
+    do.call(what = 'c', args = _) |>
     lunar.phase(...) |> # next: find the hour `shift`
     cut.default(
       breaks = seq.int(from = 0, to = 2*pi, length.out = 10L), # for the 9 emoji's
@@ -155,6 +158,8 @@ lunarOrbitPolygon <- \(time = Sys.time(), n = 4L, ...) {
 
 eclipticEquator_lon <- \(time = Sys.time()) {
   
+  if (length(time) != 1L) stop()
+  
   z <- time |>
     T2k() |>
     celestial2k()
@@ -174,6 +179,8 @@ eclipticEquator_lon <- \(time = Sys.time()) {
 
 
 lunarEquator_lon <- \(time = Sys.time()) {
+  
+  if (length(time) != 1L) stop()
   
   z <- time |>
     T2k() |>
@@ -224,6 +231,8 @@ lunarEquator_lon <- \(time = Sys.time()) {
 
 # intersection of the ecliptic and the lunar orbit
 lunarNodePoint <- \(time = Sys.time()) {
+  
+  if (length(time) != 1L) stop()
   
   tmp <- time |>
     T2k() |>

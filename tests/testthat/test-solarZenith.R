@@ -3,7 +3,25 @@
 (time = as.POSIXlt('2026-11-26 01:01:01 EST') + 
   60*60*24 * c(0, 90, 180))
 
+expect_true(object = {
+  inherits(time, what = 'POSIXct')
+})
 
+expect_equal(
+  object = as.POSIXlt(time) |>
+    attr(which = 'tz'), 
+  expected = (as.POSIXlt(time)[1L]) |>
+    attr(which = 'tz')
+) # ??!!
+
+expect_equal(
+  object = time |>
+    as.POSIXlt() |>
+    attr(which = 'tz'), 
+  expected = time[1L] |>
+    as.POSIXlt() |>
+    attr(which = 'tz')
+) # ??!!
 
 expect_no_error(object = {
   htmltools::tagList(

@@ -10,6 +10,8 @@ solarZenithPolygon <- \(
   ...
 ) {
   
+  if (length(time) != 1L) stop()
+  
   if (!is.double(sza) || length(sza) != 1L || is.na(sza)) stop('sza must be double scalar')
   
   if ((sza < 0) || (sza > pi)) stop('`sza` out of range')
@@ -143,7 +145,7 @@ twilightPolygons <- \(
   ...
 ) {
   
-  force(time)
+  if (length(time) != 1L) stop()
   
   if (length(sza) != length(fillcolor)) {
     stop('`sza` and `fillcolor` must have same length')

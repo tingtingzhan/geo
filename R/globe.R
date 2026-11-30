@@ -30,7 +30,6 @@ add_twilight <- \(
 ) {
   
   force(time)
-  n <- length(time)
   
   map |>
     add_polygons(
@@ -56,7 +55,6 @@ add_solarZenith <- \(
 ) {
   
   force(time)
-  n <- length(time)
   
   map |>
     add_polygons(
@@ -91,7 +89,6 @@ add_sunmoon <- \(
 ) {
   
   force(time)
-  n <- length(time)
   
   map |>
     add_text( # Sub-Solor Point
@@ -164,7 +161,7 @@ add_sunmoon <- \(
     ) |>
     layout(
       title = time |>
-        format(usetz = TRUE), # multi-`time` suppressed
+        vapply(FUN = format, usetz = TRUE, FUN.VALUE = NA_character_), # multi-`time` suppressed
       hoverlabel = ~ list(bgcolor = 'white')
     )
   
