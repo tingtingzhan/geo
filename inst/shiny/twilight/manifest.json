@@ -793,16 +793,16 @@
         "RemoteRepo": "geo",
         "RemoteUsername": "tingtingzhan",
         "RemoteRef": "HEAD",
-        "RemoteSha": "7c2d4e6f792ace756a4e23ed7237b0ee015591c5",
+        "RemoteSha": "53d71b686307a1dc6bf370653519cc8348c6991e",
         "GithubRepo": "geo",
         "GithubUsername": "tingtingzhan",
         "GithubRef": "HEAD",
-        "GithubSHA1": "7c2d4e6f792ace756a4e23ed7237b0ee015591c5",
+        "GithubSHA1": "53d71b686307a1dc6bf370653519cc8348c6991e",
         "NeedsCompilation": "no",
-        "Packaged": "2026-11-30 10:26:49 UTC; tingtingzhan",
+        "Packaged": "2026-11-30 10:28:40 UTC; tingtingzhan",
         "Author": "Tingting Zhan [aut, cre]",
         "Maintainer": "Tingting Zhan <tingtingzhan@gmail.com>",
-        "Built": "R 4.6.2; ; 2026-11-30 10:26:49 UTC; unix"
+        "Built": "R 4.6.2; ; 2026-11-30 10:28:40 UTC; unix"
       }
     },
     "geosphere": {
