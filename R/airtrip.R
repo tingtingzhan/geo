@@ -34,6 +34,31 @@ airtrip.data.frame <- \(x) {
 }
 
 
+localTime.airtrip <- \(x, ...) {
+  
+  # raw time from user input
+  time <- Map(f = c, x[['arrival']], x[['departure']]) |>
+    unlist(use.names = FALSE)
+  
+  id <- !is.na(time)
+  
+  tz <- x[['tz']] |>
+    rep(each = 2L)
+  
+  ret <- mapply(
+    FUN = as.POSIXlt.character, SIMPLIFY = FALSE,
+    x = time[id], tz = tz[id]
+  ) |>
+    unname() # |>
+  #  do.call(what = 'c', args = _) # nah! will convert to same `tz`!!
+  
+  # to mimic ?stats:::na.omit.default
+  attr(ret, which = 'na.action') <- which(!id) |>
+    structure(class = 'omit')
+  return(ret)
+  
+}
+
 
 
 #' @export
@@ -53,15 +78,15 @@ print.airtrip <- \(x, ...) {
 
 
 #' @importFrom sf st_coordinates
-airtrip_SharedData <- \(x) {
+airtrip_SharedData <- \(
+  x, 
+  local_time = x |>
+    localTime.airtrip(),
+  ...
+) {
   
-  # raw time from user input
-  time <- Map(f = c, x[['arrival']], x[['departure']]) |>
-    unlist(use.names = FALSE)
-  id <- !is.na(time)
-  
-  tz <- x[['tz']] |>
-    rep(each = 2L)
+  id <- local_time |>
+    attr(which = 'na.action', exact = TRUE)
   
   hovertext <- c('Arrival', 'Departure') |>
     rep(times = nrow(x))
@@ -79,23 +104,14 @@ airtrip_SharedData <- \(x) {
   lat <- coords[,2L] |>
     rep(each = 2L)
   
-  local_time <- mapply(
-    FUN = as.POSIXlt.character, SIMPLIFY = FALSE,
-    x = time[id], tz = tz[id]
-  ) |>
-    unname() # |>
-  #  do.call(what = 'c', args = _) # nah! will convert to same `tz`!!
-  
-  z <- data.frame(
-    lon = lon[id], lat = lat[id], 
-    text = airplane[id],
-    hovertext = hovertext[id],
+  data.frame(
+    lon = lon[-id], lat = lat[-id], 
+    text = airplane[-id],
+    hovertext = hovertext[-id],
     time = local_time |>
       vapply(FUN = format, usetz = TRUE, FUN.VALUE = NA_character_),
     color = 'royalblue' # to match the color of '\U1f6ec' and '\U1f6eb'
   )
-  attr(z, which = 'local_time') <- local_time
-  return(z)
   
 }
 
@@ -108,10 +124,11 @@ add_airtrip <- \(
   ...
 ) {
   
-  d <- airtrip_SharedData(x)
-  local_time <- d |>
-    attr(which = 'local_time', exact = TRUE)
+  local_time <- x |>
+    localTime.airtrip()
   
+  d <- airtrip_SharedData(x, local_time = local_time)
+
   map |>
     add_iata(x = x, ...) |> # contains plotly::layout
     add_text(
