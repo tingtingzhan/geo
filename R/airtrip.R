@@ -83,7 +83,7 @@ airtrip_SharedData <- \(x, ...) {
   coords <- x |>
     st_coordinates()
   
-  data.frame(
+  z <- data.frame(
     lon = coords[,1L] |>
       rep(each = 2L), 
     lat = coords[,2L] |>
@@ -98,17 +98,6 @@ airtrip_SharedData <- \(x, ...) {
     color = 'royalblue' # to match the color of '\U1f6ec' and '\U1f6eb'
   )
   
-}
-
-
-
-#' @importFrom plotly add_text
-add_airtrip <- \(
-  map = add_twilight(time = local_time),
-  x, 
-  ...
-) {
-  
   local_time <- x |>
     localTime.airtrip() |>
     na.omit.POSIXltlist()
@@ -116,9 +105,25 @@ add_airtrip <- \(
   id <- local_time |>
     attr(which = 'na.action', exact = TRUE)
   
-  d <- airtrip_SharedData(x)[-id, ]
-  d$time <- local_time |>
-    format(usetz = TRUE)
+  (z[-id, ]) |>
+    within.data.frame(expr = {
+      local_time = local_time # can live in a \link[base]{data.frame} :))
+      time = local_time |>
+        format(usetz = TRUE)
+    })
+  
+}
+
+
+
+#' @importFrom plotly add_text
+add_airtrip <- \(
+  map = add_twilight(time = d$local_time),
+  x, 
+  ...
+) {
+  
+  d <- airtrip_SharedData(x)
 
   map |>
     add_iata(x = x, ...) |> # contains plotly::layout
