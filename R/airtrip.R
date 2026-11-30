@@ -35,25 +35,23 @@ airtrip.data.frame <- \(x) {
 }
 
 
-localTime.airtrip <- \(x, ...) {
+#' @method as.POSIXltlist airtrip
+#' @export
+as.POSIXltlist.airtrip <- \(x, ...) {
   
-  # raw time from user input
-  time <- Map(f = c, x[['arrival']], x[['departure']]) |>
-    unlist(use.names = FALSE)
+  time <- mapply(
+    FUN = c, 
+    x[['arrival']], # raw time from user input
+    x[['departure']],
+    USE.NAMES = FALSE,
+    SIMPLIFY = FALSE
+  ) |>
+    unlist()
   
   tz <- x[['tz']] |>
     rep(each = 2L)
   
-  ret <- mapply(
-    FUN = as.POSIXlt.character, SIMPLIFY = FALSE,
-    x = time, tz = tz
-  ) |>
-    unname() # |>
-  #  do.call(what = 'c', args = _) # nah! will convert to same `tz`!!
-  
-  class(ret) <- c('POSIXltlist', 'listof', class(ret)) |>
-    unique.default()
-  return(ret)
+  as.POSIXltlist.default(x = time, tz = tz)
   
 }
 
@@ -99,7 +97,7 @@ airtrip_SharedData <- \(x, ...) {
   )
   
   local_time <- x |>
-    localTime.airtrip() |>
+    as.POSIXltlist.airtrip() |>
     na.omit.POSIXltlist()
   
   id <- local_time |>

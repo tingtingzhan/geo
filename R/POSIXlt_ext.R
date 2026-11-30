@@ -37,6 +37,40 @@ is.na.POSIXltlist <- \(x) {
 }
 
 
+#' @title To Create a `'POSIXltlist'` Object
+#' 
+#' @param x ..
+#' 
+#' @param ... additional parameters to be passed into the `S3` methods of the generic function \link[base]{as.POSIXlt}
+#' 
+#' @name as_POSIXltlist
+#' @export
+as.POSIXltlist <- \(x, ...) UseMethod(generic = 'as.POSIXltlist') 
+
+
+#' @rdname as_POSIXltlist
+#' @method as.POSIXltlist default
+#' @export
+as.POSIXltlist.default <- \(x, ...) {
+  
+  ret <- mapply(
+    FUN = as.POSIXlt, 
+    x = x, ...,
+    USE.NAMES = FALSE,
+    SIMPLIFY = FALSE
+  ) # |>
+  #  do.call(what = 'c', args = _) # nah! will convert to the same `tz`!!
+  
+  class(ret) <- c('POSIXltlist', 'listof', class(ret)) |>
+    unique.default()
+  return(ret)
+  
+}
+
+
+
+
+
 #' @importFrom stats na.omit
 #' @method na.omit POSIXltlist
 #' @export
