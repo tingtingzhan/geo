@@ -26,7 +26,7 @@ na.omit.POSIXlt <- \(object, ...) {
 
 
 
-# 'POSIXltlist': a \link[base]{list} of `POSIXlt` with *different* time zone
+# 'POSIXltlist': a \link[base]{list} of \link[base]{length}-`1L` `POSIXlt` objects with *different* time zone
 
 #' @method is.na POSIXltlist
 #' @export
