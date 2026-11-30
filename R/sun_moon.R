@@ -15,7 +15,7 @@ subSolarPoint <- \(time = Sys.time(), ...) {
           .wrap(a = 180) ,
         lat = sun_delta,
         time = time |>
-          vapply(FUN = format, usetz = TRUE, FUN.VALUE = NA_character_),
+          format(usetz = TRUE),
         text = '\u2600\ufe0f', # sun emoji
         label = 'Sun',
         color = 'darkorange'
@@ -51,7 +51,7 @@ subLunarPoint <- \(time = Sys.time(), ...) {
       .wrap(a = 180),
     lat = mA$declination,
     time = time |>
-      vapply(FUN = format, usetz = TRUE, FUN.VALUE = NA_character_),
+      format(usetz = TRUE),
     text = moonEmoji(time = time),
     label = 'Moon',
     color = 'cornflowerblue'
@@ -66,9 +66,7 @@ subLunarPoint <- \(time = Sys.time(), ...) {
 moonEmoji <- \(time = Sys.time(), ...) {
   
   time |>
-    #as.Date() |>
-    lapply(FUN = as.Date) |>
-    do.call(what = 'c', args = _) |>
+    as.Date() |>
     lunar.phase(...) |> # next: find the hour `shift`
     cut.default(
       breaks = seq.int(from = 0, to = 2*pi, length.out = 10L), # for the 9 emoji's

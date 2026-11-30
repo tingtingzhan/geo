@@ -1,15 +1,7 @@
 
 T2k <- \(time = Sys.time()) {
   
-  # `time` might be a list of `POSIXlt` with different time zone
-  #time <- time |>
-  #  as.POSIXlt(tz = 'UTC') # nah
-  time <- time |>
-    lapply(FUN = as.POSIXct) |>
-    lapply(FUN = as.POSIXlt, tz = 'UTC') |>
-    do.call(what = 'c', args = _)
-  
-  Day <- as.numeric(time) / (60*60*24) + 
+  Day <- as.double(time) / (60*60*24) + 
     2440587.5 - # Julian Date of January 1, 1970, at 00:00:00 UTC
     2451545.0 # Julian date of January 1, 2000, at 12:00 (noon)
   

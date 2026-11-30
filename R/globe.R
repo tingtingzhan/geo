@@ -161,7 +161,7 @@ add_sunmoon <- \(
     ) |>
     layout(
       title = time |>
-        vapply(FUN = format, usetz = TRUE, FUN.VALUE = NA_character_), # multi-`time` suppressed
+        format(usetz = TRUE), # multi-`time` suppressed
       hoverlabel = ~ list(bgcolor = 'white')
     )
   

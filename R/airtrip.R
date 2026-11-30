@@ -41,21 +41,18 @@ localTime.airtrip <- \(x, ...) {
   time <- Map(f = c, x[['arrival']], x[['departure']]) |>
     unlist(use.names = FALSE)
   
-  id <- !is.na(time)
-  
   tz <- x[['tz']] |>
     rep(each = 2L)
   
   ret <- mapply(
     FUN = as.POSIXlt.character, SIMPLIFY = FALSE,
-    x = time[id], tz = tz[id]
+    x = time, tz = tz
   ) |>
     unname() # |>
   #  do.call(what = 'c', args = _) # nah! will convert to same `tz`!!
   
-  # to mimic ?stats:::na.omit.default
-  attr(ret, which = 'na.action') <- which(!id) |>
-    structure(class = 'omit')
+  class(ret) <- c('POSIXltlist', 'listof', class(ret)) |>
+    unique.default()
   return(ret)
   
 }
@@ -113,14 +110,15 @@ add_airtrip <- \(
 ) {
   
   local_time <- x |>
-    localTime.airtrip()
+    localTime.airtrip() |>
+    na.omit.POSIXltlist()
   
   id <- local_time |>
     attr(which = 'na.action', exact = TRUE)
   
   d <- airtrip_SharedData(x)[-id, ]
   d$time <- local_time |>
-    vapply(FUN = format, usetz = TRUE, FUN.VALUE = NA_character_)
+    format(usetz = TRUE)
 
   map |>
     add_iata(x = x, ...) |> # contains plotly::layout
