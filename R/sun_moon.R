@@ -9,7 +9,10 @@ subSolarPoint <- \(time = Sys.time(), ...) {
   time <- time |>
     as.POSIXlt(tz = 'UTC')
   
-  celestialDegree(time) |>
+  #celestialDegree(time) |>
+  time |>
+    T2k() |>
+    celestial2k() |>
     with(expr = {
       data.frame(
         lon = sun_lon |>
@@ -40,7 +43,9 @@ subLunarPoint <- \(time = Sys.time(), ...) {
   # Important!!
   # mA$illuminatedFraction: does not tell wane vs. wax!!
   
-  sublunar_lon <- celestialDegree(time) |> 
+  sublunar_lon <- time |>
+    T2k() |>
+    celestial2k() |>
     with(expr = {
       mA$rightAscension - gmst
     })
@@ -83,7 +88,10 @@ moonEmoji <- \(time = Sys.time(), ...) {
 
 eclipticPolygon <- \(time = Sys.time(), n = 4L, ...) {
   
-  z <- celestialDegree(time) |>
+  z <- #celestialDegree(time) |>
+    time |>
+    T2k() |>
+    celestial2k() |>
     with(expr = {
       ecliptic2geo(
         lambda = seq.int(from = 0, to = 2*pi, length.out = n),
@@ -107,7 +115,9 @@ lunarOrbitPolygon <- \(time = Sys.time(), n = 4L, ...) {
   
   u <- seq.int(from = 0, to = 2*pi, length.out = n)
   
-  z <- celestialDegree(time) |>
+  z <- time |>
+    T2k() |>
+    celestial2k() |>
     with(expr = {
       
       moon_beta <- asin(sin(i_moon_r) * sin(u))
@@ -153,8 +163,10 @@ lunarOrbitPolygon <- \(time = Sys.time(), n = 4L, ...) {
 
 eclipticEquator_lon <- \(time = Sys.time()) {
   
-  z <- celestialDegree(time)
-  
+  z <- time |>
+    T2k() |>
+    celestial2k()
+
   return(data.frame(
     time = time |>
       as.POSIXlt(tz = 'UTC') |>
@@ -172,7 +184,9 @@ eclipticEquator_lon <- \(time = Sys.time()) {
 
 lunarEquator_lon <- \(time = Sys.time()) {
   
-  z <- celestialDegree(time) |>
+  z <- time |>
+    T2k() |>
+    celestial2k() |>
     with(expr = {
 
       # 黄道坐标系下的白道法向量 n_ecl
@@ -221,7 +235,9 @@ lunarEquator_lon <- \(time = Sys.time()) {
 # intersection of the ecliptic and the lunar orbit
 lunarNodePoint <- \(time = Sys.time()) {
   
-  tmp <- celestialDegree(time)
+  tmp <- time |>
+    T2k() |>
+    celestial2k()
   
   z <- tmp |>
     with(expr = {
