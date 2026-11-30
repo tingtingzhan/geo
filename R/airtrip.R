@@ -28,7 +28,8 @@ airtrip.data.frame <- \(x) {
     iata_int() |>
     merge(y = x, by = 'iata') # sf:::merge.sf
   
-  class(z) <- c('airtrip', 'iata', class(z))
+  class(z) <- c('airtrip', 'iata', class(z)) |>
+    unique.default()
   return(z)
   
 }
@@ -78,38 +79,25 @@ print.airtrip <- \(x, ...) {
 
 
 #' @importFrom sf st_coordinates
-airtrip_SharedData <- \(
-  x, 
-  local_time = x |>
-    localTime.airtrip(),
-  ...
-) {
+airtrip_SharedData <- \(x, ...) {
   
-  id <- local_time |>
-    attr(which = 'na.action', exact = TRUE)
-  
-  hovertext <- c('Arrival', 'Departure') |>
-    rep(times = nrow(x))
-  
-  airplane <- c(
-    '\U1f6ec', # Airplane Arrival
-    '\U1f6eb' # Airplane Departure
-  ) |>
-    rep(times = nrow(x))
+  nr <- nrow(x)
   
   coords <- x |>
     st_coordinates()
-  lon <- coords[,1L] |>
-    rep(each = 2L)
-  lat <- coords[,2L] |>
-    rep(each = 2L)
   
   data.frame(
-    lon = lon[-id], lat = lat[-id], 
-    text = airplane[-id],
-    hovertext = hovertext[-id],
-    time = local_time |>
-      vapply(FUN = format, usetz = TRUE, FUN.VALUE = NA_character_),
+    lon = coords[,1L] |>
+      rep(each = 2L), 
+    lat = coords[,2L] |>
+      rep(each = 2L),
+    text = c(
+      '\U1f6ec', # Airplane Arrival
+      '\U1f6eb' # Airplane Departure
+    ) |>
+      rep(times = nr),
+    hovertext = c('Arrival', 'Departure') |>
+      rep(times = nr),
     color = 'royalblue' # to match the color of '\U1f6ec' and '\U1f6eb'
   )
   
@@ -127,7 +115,12 @@ add_airtrip <- \(
   local_time <- x |>
     localTime.airtrip()
   
-  d <- airtrip_SharedData(x, local_time = local_time)
+  id <- local_time |>
+    attr(which = 'na.action', exact = TRUE)
+  
+  d <- airtrip_SharedData(x)[-id, ]
+  d$time <- local_time |>
+    vapply(FUN = format, usetz = TRUE, FUN.VALUE = NA_character_)
 
   map |>
     add_iata(x = x, ...) |> # contains plotly::layout
