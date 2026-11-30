@@ -90,7 +90,6 @@ solarZenithPolygon <- \(
     as.data.frame.matrix()
   
   ret$time <- time |>
-    as.POSIXlt(tz = 'UTC') |>
     format(usetz = TRUE)
   
   return(ret)

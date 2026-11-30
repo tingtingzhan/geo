@@ -77,14 +77,14 @@ print.airtrip <- \(x, ...) {
 #' @importFrom sf st_coordinates
 airtrip_SharedData <- \(x) {
   
-  tm <- list(x[['arrival']], x[['departure']]) |>
+  utc <- list(x[['arrival']], x[['departure']]) |>
     lapply(FUN = as.POSIXlt.POSIXct, tz = 'UTC') |>
     c(list(f = c)) |>
     do.call(what = 'Map', args = ) |>
     do.call(what = 'c', args = _) |>
     na.omit.POSIXlt()
   
-  id <- attr(tm, which = 'na.action', exact = TRUE)
+  id <- attr(utc, which = 'na.action', exact = TRUE)
   
   hovertext <- list(x[['arrival_text']], x[['departure_text']]) |>
     c(list(f = c)) |>
@@ -109,10 +109,10 @@ airtrip_SharedData <- \(x) {
     lon = lon[-id], lat = lat[-id], 
     text = airplane[-id],
     hovertext = hovertext[-id],
-    tm = tm, # 'POSIXlt' in UTC, to be aligned with [add_twilight()]
+    utc = utc,
     color = 'royalblue', # to match the color of '\U1f6ec' and '\U1f6eb'
-    time = tm |>
-      format(usetz = TRUE) # to be aligned with [subSolarPoint()], etc.
+    time = utc |>
+      format(usetz = TRUE)
   )
   
 }
@@ -121,7 +121,7 @@ airtrip_SharedData <- \(x) {
 
 #' @importFrom plotly add_text
 add_airtrip <- \(
-  map = add_twilight(time = d[['tm']]),
+  map = add_twilight(time = d[['utc']]),
   x, 
   ...
 ) {

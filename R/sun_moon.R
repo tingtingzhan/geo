@@ -6,10 +6,6 @@
 # \url{https://en.wikipedia.org/wiki/Subsolar_point}
 subSolarPoint <- \(time = Sys.time(), ...) {
   
-  time <- time |>
-    as.POSIXlt(tz = 'UTC')
-  
-  #celestialDegree(time) |>
   time |>
     T2k() |>
     celestial2k() |>
@@ -36,10 +32,9 @@ subSolarPoint <- \(time = Sys.time(), ...) {
 #' @importFrom oce moonAngle
 subLunarPoint <- \(time = Sys.time(), ...) {
   
-  time <- time |>
-    as.POSIXct(tz = 'UTC')
-  
-  mA <- moonAngle(t = time, longitude = 0, latitude = 0)
+  mA <- time |>
+    as.POSIXct(tz = 'UTC') |>
+    moonAngle(t = _, longitude = 0, latitude = 0)
   # Important!!
   # mA$illuminatedFraction: does not tell wane vs. wax!!
   
@@ -88,8 +83,7 @@ moonEmoji <- \(time = Sys.time(), ...) {
 
 eclipticPolygon <- \(time = Sys.time(), n = 4L, ...) {
   
-  z <- #celestialDegree(time) |>
-    time |>
+  z <- time |>
     T2k() |>
     celestial2k() |>
     with(expr = {
@@ -102,7 +96,6 @@ eclipticPolygon <- \(time = Sys.time(), n = 4L, ...) {
   
   z$color <- 'darkorange'
   z$time <- time |>
-    as.POSIXlt(tz = 'UTC') |>
     format(usetz = TRUE)
   return(z)
   
@@ -139,7 +132,6 @@ lunarOrbitPolygon <- \(time = Sys.time(), n = 4L, ...) {
     })
   
   z$time <- time |>
-    as.POSIXlt(tz = 'UTC') |>
     format(usetz = TRUE)
   z$color <- 'cornflowerblue'
   
@@ -169,7 +161,6 @@ eclipticEquator_lon <- \(time = Sys.time()) {
 
   return(data.frame(
     time = time |>
-      as.POSIXlt(tz = 'UTC') |>
       format(usetz = TRUE),
     lon = (- z$gast + c(0, 180)) |>
       .wrap(a = 180), 
@@ -218,7 +209,6 @@ lunarEquator_lon <- \(time = Sys.time()) {
   
   return(data.frame(
     time = time |>
-      as.POSIXlt(tz = 'UTC') |>
       format(usetz = TRUE),
     lon = z$lon,
     color = 'cornflowerblue',
@@ -250,7 +240,6 @@ lunarNodePoint <- \(time = Sys.time()) {
   
   return(data.frame(
     time = time |>
-      as.POSIXlt(tz = 'UTC') |>
       format(usetz = TRUE),
     z,
     color = 'darkolivegreen',

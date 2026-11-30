@@ -186,7 +186,6 @@ add_TropicPolar <- \(
   lon <- seq.int(from = -180, to = 180, length.out = 501L) # not great circle!!
   path_line <- list(color = toRGB('gray85'), width = .5, dash = 'dot')
   
-  #obliquity <- celestialDegree(time)$obliquity
   obliquity <- celestial2k(T2k(time))$obliquity
   
   map |>
