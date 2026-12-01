@@ -23,11 +23,16 @@ expect_equal(
     attr(which = 'tz')
 ) # ??!!
 
+
+time2 = time |>
+  lapply(FUN = as.POSIXlt) |>
+  as.POSIXltlist()
+
 expect_no_error(object = {
   htmltools::tagList(
-    add_solarZenith(time = time),
-    add_solarZenith(time = time, sza = (90+30)/180*pi),
-    add_solarZenith(time = time, sza = (90-30)/180*pi)
+    add_solarZenith(time = time2),
+    add_solarZenith(time = time2, sza = (90+30)/180*pi),
+    add_solarZenith(time = time2, sza = (90-30)/180*pi)
   ) |> 
     htmltools::browsable() |>
     print()

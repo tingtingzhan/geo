@@ -79,10 +79,17 @@ moonEmoji <- \(time = Sys.time(), ...) {
 
 
 
+eclipticPolygon <- \(time, ...) UseMethod(generic = 'eclipticPolygon')
 
+#' @export
+eclipticPolygon.POSIXltlist <- \(time, ...) {
+  time |>
+    lapply(FUN = eclipticPolygon, ...) |>
+    do.call(what = 'rbind.data.frame', args = _)
+}
 
-
-eclipticPolygon <- \(time = Sys.time(), n = 4L, ...) {
+#' @export
+eclipticPolygon.default <- \(time = Sys.time(), n = 4L, ...) {
   
   z <- time |>
     T2k() |>
@@ -103,9 +110,17 @@ eclipticPolygon <- \(time = Sys.time(), n = 4L, ...) {
 }
 
 
+lunarOrbitPolygon <- \(time, ...) UseMethod(generic = 'lunarOrbitPolygon')
 
+#' @export
+lunarOrbitPolygon.POSIXltlist <- \(time, ...) {
+  time |>
+    lapply(FUN = lunarOrbitPolygon, ...) |>
+    do.call(what = 'rbind.data.frame', args = _)
+}
 
-lunarOrbitPolygon <- \(time = Sys.time(), n = 4L, ...) {
+#' @export
+lunarOrbitPolygon.default <- \(time = Sys.time(), n = 4L, ...) {
   
   u <- seq.int(from = 0, to = 2*pi, length.out = n)
   
@@ -152,9 +167,17 @@ lunarOrbitPolygon <- \(time = Sys.time(), n = 4L, ...) {
 
 
 
+eclipticEquator_lon <- \(time, ...) UseMethod(generic = 'eclipticEquator_lon')
 
+#' @export
+eclipticEquator_lon.POSIXltlist <- \(time, ...) {
+  time |>
+    lapply(FUN = eclipticEquator_lon, ...) |>
+    do.call(what = 'rbind.data.frame', args = _)
+}
 
-eclipticEquator_lon <- \(time = Sys.time()) {
+#' @export
+eclipticEquator_lon.default <- \(time = Sys.time(), ...) {
   
   if (length(time) != 1L) stop()
   
@@ -175,8 +198,17 @@ eclipticEquator_lon <- \(time = Sys.time()) {
 }
 
 
+lunarEquator_lon <- \(time, ...) UseMethod(generic = 'lunarEquator_lon')
 
-lunarEquator_lon <- \(time = Sys.time()) {
+#' @export
+lunarEquator_lon.POSIXltlist <- \(time, ...) {
+  time |>
+    lapply(FUN = lunarEquator_lon, ...) |>
+    do.call(what = 'rbind.data.frame', args = _)
+}
+
+#' @export
+lunarEquator_lon.default <- \(time = Sys.time(), ...) {
   
   if (length(time) != 1L) stop()
   
@@ -228,7 +260,17 @@ lunarEquator_lon <- \(time = Sys.time()) {
 
 
 # intersection of the ecliptic and the lunar orbit
-lunarNodePoint <- \(time = Sys.time()) {
+lunarNodePoint <- \(time, ...) UseMethod(generic = 'lunarNodePoint')
+
+#' @export
+lunarNodePoint.POSIXltlist <- \(time, ...) {
+  time |>
+    lapply(FUN = lunarNodePoint, ...) |>
+    do.call(what = 'rbind.data.frame', args = _)
+}
+
+#' @export
+lunarNodePoint.default <- \(time = Sys.time(), ...) {
   
   if (length(time) != 1L) stop()
   

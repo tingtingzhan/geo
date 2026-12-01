@@ -1,9 +1,20 @@
 
 
+solarZenithPolygon <- \(time, ...) UseMethod(generic = 'solarZenithPolygon')
+
+#' @export
+solarZenithPolygon.POSIXltlist <- \(time, ...) {
+  time |>
+    lapply(FUN = solarZenithPolygon, ...) |>
+    do.call(what = 'rbind.data.frame', args = _)
+}
+
+
 # @param sza \link[base]{double} scalar, the solar zenith angle (SZA) \eqn{\theta_z} in radius
 # @importFrom Rfast colMins colMaxs # \CRANpkg{RcppParallel} kills \CRANpkg{shiny}
 #' @importFrom matrixStats colMins colMaxs
-solarZenithPolygon <- \(
+#' @export
+solarZenithPolygon.default <- \(
   time = Sys.time(), 
   sza = pi/2, # sun at horizon
   n = if (abs(sza - pi/2) < .Machine$double.eps) 4L else 1001L, # only the terminator is a great circle!!
@@ -137,7 +148,18 @@ hour_angle_seq <- \(sslat, sza, ...) {
 # @references
 # \url{https://en.wikipedia.org/wiki/Twilight}
 # \url{https://en.wikipedia.org/wiki/Terminator_(solar)}
-twilightPolygons <- \(
+twilightPolygons <- \(time, ...) UseMethod(generic = 'twilightPolygons')
+
+#' @export
+twilightPolygons.POSIXltlist <- \(time, ...) {
+  time |>
+    lapply(FUN = twilightPolygons, ...) |>
+    do.call(what = 'rbind.data.frame', args = _)
+}
+
+
+#' @export
+twilightPolygons.default <- \(
   time = Sys.time(),
   sza = (90 + c(0, 6, 12, 18)) / 180 * pi,
   fillcolor = (50 - 1 + seq_along(sza)) |>

@@ -50,21 +50,28 @@ is.na.POSIXltlist <- \(x) {
 as.POSIXltlist <- \(x, ...) UseMethod(generic = 'as.POSIXltlist') 
 
 
+#' @method as.POSIXltlist list
+#' @export
+as.POSIXltlist.list <- \(x, ...) {
+  if (!all(lengths(x) == 1L)) stop()
+  if (!all(vapply(x, FUN = inherits, what = 'POSIXlt', FUN.VALUE = NA))) stop()
+  class(x) <- c('POSIXltlist', 'listof', class(x)) |>
+    unique.default()
+  return(x)
+}
+
 #' @method as.POSIXltlist default
 #' @export
 as.POSIXltlist.default <- \(x, ...) {
   
-  ret <- mapply(
+  mapply(
     FUN = as.POSIXlt, 
     x = x, ...,
     USE.NAMES = FALSE,
     SIMPLIFY = FALSE
-  ) # |>
+  ) |>
   #  do.call(what = 'c', args = _) # nah! will convert to the same `tz`!!
-  
-  class(ret) <- c('POSIXltlist', 'listof', class(ret)) |>
-    unique.default()
-  return(ret)
+    as.POSIXltlist.list()
   
 }
 

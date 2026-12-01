@@ -33,9 +33,7 @@ add_twilight <- \(
   
   map |>
     add_polygons(
-      data = time |>
-        lapply(FUN = twilightPolygons, ...) |>
-        do.call(what = 'rbind.data.frame', args = _),
+      data = twilightPolygons(time = time),
       x = ~ lon, y = ~ lat, 
       frame = ~ time, # len1(time) suppressed
       line = list(width = 0), fillcolor = ~ fillcolor,
@@ -58,9 +56,7 @@ add_solarZenith <- \(
   
   map |>
     add_polygons(
-      data = time |>
-        lapply(FUN = solarZenithPolygon, ...) |>
-        do.call(what = 'rbind.data.frame', args = _),
+      data = solarZenithPolygon(time = time, ...),
       x = ~ lon, y = ~ lat, 
       frame = ~ time, # len1(time) suppressed
       line = list(width = 0), fillcolor = 'rgba(0, 0, 0, .051)',
@@ -108,9 +104,7 @@ add_sunmoon <- \(
       hoverlabel = ~ list(font = color, bordercolor = color)
     ) |>
     add_paths( # ecliptic
-      data = time |>
-        lapply(FUN = eclipticPolygon) |>
-        do.call(what = 'rbind.data.frame', args = _),
+      data = eclipticPolygon(time = time),
       x = ~ lon, y = ~ lat,
       frame = ~ time, # len1(time) suppressed
       line = ~ list(color = color, dash = 'dot', width = .5),
@@ -118,18 +112,14 @@ add_sunmoon <- \(
       hoverinfo = 'none'
     ) |>
     add_paths( # lunar orbit
-      data = time |>
-        lapply(FUN = lunarOrbitPolygon) |>
-        do.call(what = 'rbind.data.frame', args = _),
+      data = lunarOrbitPolygon(time = time),
       x = ~ lon, y = ~ lat,
       frame = ~ time, # len1(time) suppressed
       line = ~ list(color = color, dash = 'dot', width = .5),
       hoverinfo = 'none'
     ) |>
     add_markers( # ecliptic vs. Equator
-      data = time |>
-        lapply(FUN = eclipticEquator_lon) |>
-        do.call(what = 'rbind.data.frame', args = _),
+      data = eclipticEquator_lon(time = time),
       x = ~ lon, y = 0, text = ~ text,
       customdata = ~ incl,
       frame = ~ time, # len1(time) suppressed
@@ -138,9 +128,7 @@ add_sunmoon <- \(
       hoverlabel = ~ list(font = color, bordercolor = color)
     ) |>
     add_markers( # lunar vs. Equator
-      data = time |>
-        lapply(FUN = lunarEquator_lon) |>
-        do.call(what = 'rbind.data.frame', args = _),
+      data = lunarEquator_lon(time = time),
       x = ~ lon, y = 0, text = ~ text,
       customdata = ~ incl,
       frame = ~ time, # len1(time) suppressed
@@ -149,9 +137,7 @@ add_sunmoon <- \(
       hoverlabel = ~ list(font = color, bordercolor = color)
     ) |>
     add_markers( # ecliptic vs. lunar
-      data = time |>
-        lapply(FUN = lunarNodePoint) |>
-        do.call(what = 'rbind.data.frame', args = _),
+      data = lunarNodePoint(time = time),
       x = ~ lon, y = ~ lat, text = ~ text,
       customdata = ~ incl,
       frame = ~ time, # len1(time) suppressed
