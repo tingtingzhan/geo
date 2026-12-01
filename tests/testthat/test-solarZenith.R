@@ -28,6 +28,14 @@ time2 = time |>
   lapply(FUN = as.POSIXlt) |>
   as.POSIXltlist()
 
+expect_equal(
+  object = time |>
+    format(usetz = TRUE),
+  expected = time2 |>
+    format(usetz = TRUE) # um, how can this be correct hahaha
+)
+
+
 expect_no_error(object = {
   htmltools::tagList(
     add_solarZenith(time = time2),
