@@ -2,7 +2,10 @@
 
 #' @title Air Trip
 #' 
-#' @param x ..
+#' @description
+#' To convert an R object into an 'airtrip' object.
+#' 
+#' @param x an R object
 #' 
 #' @examples
 #' data.frame(
@@ -12,12 +15,10 @@
 #' ) |>
 #'  airtrip()
 #' 
-#' @name airtrip
 #' @export
 airtrip <- \(x) UseMethod(generic = 'airtrip')
 
 
-#' @rdname airtrip
 #' @method airtrip data.frame
 #' @export
 airtrip.data.frame <- \(x) {

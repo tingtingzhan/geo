@@ -3,13 +3,11 @@
 #' @title One or More Air Travel Trips using IATA codes
 #' 
 #' @description 
-#' 
-#' One or more air travel trips using International Air Transport Association (IATA) airport codes.
+#' One or more air travel legs using International Air Transport Association (IATA) airport codes.
 #' 
 #' @param x \link[base]{character} scalar or \link[base]{vector}
 #' 
 #' @returns 
-#' 
 #' The function [iata()] returns a \link[base]{list} of `'iata'` objects.   
 #' 
 #' The `S3` class `'iata'` \link[base]{inherits} from the `S3` class \link[sf]{sf}.
@@ -18,12 +16,10 @@
 #' iata('NRT-HNL-YVR')
 #' iata('CTU-PEK-ICN-JFK, EWR-IAH-LIM')
 #' 
-#' @name iata
 #' @export
 iata <- \(x) UseMethod(generic = 'iata')
 
 
-#' @rdname iata
 #' @export
 iata.character <- \(x) {
   ret <- x |>

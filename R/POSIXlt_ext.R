@@ -39,16 +39,17 @@ is.na.POSIXltlist <- \(x) {
 
 #' @title To Create a `'POSIXltlist'` Object
 #' 
-#' @param x ..
+#' @description
+#' To convert an R object into a `'POSIXltlist'` object.
 #' 
-#' @param ... additional parameters to be passed into the `S3` methods of the generic function \link[base]{as.POSIXlt}
+#' @param x an R object
 #' 
-#' @name as_POSIXltlist
+#' @param ... additional parameters to be passed into the various `S3` methods of the generic function \link[base]{as.POSIXlt}
+#' 
 #' @export
 as.POSIXltlist <- \(x, ...) UseMethod(generic = 'as.POSIXltlist') 
 
 
-#' @rdname as_POSIXltlist
 #' @method as.POSIXltlist default
 #' @export
 as.POSIXltlist.default <- \(x, ...) {

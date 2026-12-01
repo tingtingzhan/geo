@@ -2,18 +2,15 @@
 % Please edit documentation in R/airtrip.R
 \name{airtrip}
 \alias{airtrip}
-\alias{airtrip.data.frame}
 \title{Air Trip}
 \usage{
 airtrip(x)
-
-\method{airtrip}{data.frame}(x)
 }
 \arguments{
-\item{x}{..}
+\item{x}{an R object}
 }
 \description{
-Air Trip
+To convert an R object into an 'airtrip' object.
 }
 \examples{
 data.frame(

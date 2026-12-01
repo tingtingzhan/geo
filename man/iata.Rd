@@ -2,12 +2,9 @@
 % Please edit documentation in R/iata.R
 \name{iata}
 \alias{iata}
-\alias{iata.character}
 \title{One or More Air Travel Trips using IATA codes}
 \usage{
 iata(x)
-
-\method{iata}{character}(x)
 }
 \arguments{
 \item{x}{\link[base]{character} scalar or \link[base]{vector}}
@@ -18,7 +15,7 @@ The function \code{\link[=iata]{iata()}} returns a \link[base]{list} of \code{'i
 The \code{S3} class \code{'iata'} \link[base]{inherits} from the \code{S3} class \link[sf]{sf}.
 }
 \description{
-One or more air travel trips using International Air Transport Association (IATA) airport codes.
+One or more air travel legs using International Air Transport Association (IATA) airport codes.
 }
 \examples{
 iata('NRT-HNL-YVR')

@@ -2,21 +2,12 @@
 % Please edit documentation in R/moving_dist2gc.R
 \name{moving_dist2gc}
 \alias{moving_dist2gc}
-\alias{moving_dist2gc.listof}
-\alias{moving_dist2gc.sf}
-\alias{moving_dist2gc.matrix}
 \title{Moving Cross Track Distance}
 \usage{
 moving_dist2gc(x, ...)
-
-\method{moving_dist2gc}{listof}(x, ...)
-
-\method{moving_dist2gc}{sf}(x, ...)
-
-\method{moving_dist2gc}{matrix}(x, ...)
 }
 \arguments{
-\item{x}{see \strong{Usage}}
+\item{x}{an R object}
 
 \item{...}{additional parameters of the function \link[geosphere]{dist2gc}}
 }

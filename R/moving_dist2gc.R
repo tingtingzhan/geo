@@ -2,7 +2,7 @@
 
 #' @title Moving Cross Track Distance
 #' 
-#' @param x see **Usage**
+#' @param x an R object
 #' 
 #' @param ... additional parameters of the function \link[geosphere]{dist2gc}
 #' 
@@ -13,22 +13,19 @@
 #' iata('CTU-PEK-ICN-JFK, EWR-IAH-LIM') |>
 #'  lapply(FUN = moving_dist2gc)
 #' 
-#' @name moving_dist2gc
 #' @export
 moving_dist2gc <- \(x, ...) UseMethod(generic = 'moving_dist2gc')
 
 
 
-#' @rdname moving_dist2gc
 #' @export
 moving_dist2gc.listof <- \(x, ...) {
   x |>
-    lapply(FUN = moving_dist2gc, ...) # [moving_dist2gc.sf()]
+    lapply(FUN = moving_dist2gc, ...)
 }
 
 
 
-#' @rdname moving_dist2gc
 #' @importFrom sf st_geometry st_coordinates
 #' @export
 moving_dist2gc.sf <- \(x, ...) {
@@ -41,7 +38,6 @@ moving_dist2gc.sf <- \(x, ...) {
 
 
 
-#' @rdname moving_dist2gc
 #' @importFrom geosphere dist2gc
 #' @export
 moving_dist2gc.matrix <- \(x, ...) {
