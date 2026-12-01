@@ -126,7 +126,7 @@ print.POSIXltlist <- \(x, usetz = TRUE, ...) {
 as.double.POSIXltlist <- \(x, ...) {
   # base::as.double.POSIXlt
   x |>
-    vapply(FUN = as.double.POSIXlt, FUN.VALUE = NA_real_)
+    vapply(FUN = as.double.POSIXlt, ..., FUN.VALUE = NA_real_)
 }
 
 
@@ -135,6 +135,15 @@ as.double.POSIXltlist <- \(x, ...) {
 as.Date.POSIXltlist <- \(x, ...) {
   # base::as.Date.POSIXlt
   x |>
-    lapply(FUN = as.Date.POSIXlt) |>
+    lapply(FUN = as.Date.POSIXlt, ...) |>
+    do.call(what = 'c', args = _)
+}
+
+
+#' @method as.POSIXct POSIXltlist
+#' @export
+as.POSIXct.POSIXltlist <- \(x, ...) {
+  x |>
+    lapply(FUN = as.POSIXct.POSIXlt, ...) |>
     do.call(what = 'c', args = _)
 }

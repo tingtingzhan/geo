@@ -24,9 +24,9 @@ globe_minimal()
 \arguments{
 \item{map}{an \CRANpkg{htmlwidgets} created by the function \link[plotly]{plot_geo}}
 
-\item{time}{a \link[base]{POSIXct} object, default value is the return of \link[base]{Sys.time}}
+\item{time}{a \link[base]{POSIXt} object, default value is the return of \link[base]{Sys.time}}
 
-\item{...}{additional parameters, currently of no use}
+\item{...}{additional parameters to be passed into unexported functions}
 }
 \description{
 The Earth with various layers.

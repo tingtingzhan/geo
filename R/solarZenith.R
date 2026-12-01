@@ -6,27 +6,28 @@ solarZenithPolygon <- \(time, ...) UseMethod(generic = 'solarZenithPolygon')
 solarZenithPolygon.listof <- \(time, ...) {
   time |>
     lapply(FUN = solarZenithPolygon, ...) |>
-    do.call(what = 'rbind.data.frame', args = _)
+    do.call(what = 'rbind', args = _)
 }
 
 
 # @param sza \link[base]{double} scalar, the solar zenith angle (SZA) \eqn{\theta_z} in radius
 # @importFrom Rfast colMins colMaxs # \CRANpkg{RcppParallel} kills \CRANpkg{shiny}
+#' @importFrom dplyr group_by summarise
+#' @importFrom rlang .data
+#' @importFrom sf st_as_sf st_combine st_cast
 #' @importFrom matrixStats colMins colMaxs
 #' @export
 solarZenithPolygon.default <- \(
   time = Sys.time(), 
   sza = pi/2, # sun at horizon
   n = if (abs(sza - pi/2) < .Machine$double.eps) 4L else 1001L, # only the terminator is a great circle!!
+  sf = FALSE,
   ...
 ) {
   
   if (length(time) > 1L) {
     return(solarZenithPolygon.listof(
-      time = time, 
-      sza = sza,
-      n = n,
-      ...
+      time = time, sza = sza, n = n, sf = sf, ...
     ))
   }
   
@@ -112,7 +113,13 @@ solarZenithPolygon.default <- \(
   ret$time <- time |>
     format(usetz = TRUE)
   
-  return(ret)
+  if (!sf) return(ret)
+  
+  ret[-nrow(ret), ] |>
+    st_as_sf(coords = c('lon', 'lat'), crs = 4326) |>
+    group_by(.data$time) |>
+    summarise(geometry = st_combine(.data$geometry)) |>
+    st_cast(to = 'POLYGON')
   
 }
 
@@ -161,7 +168,7 @@ twilightPolygons <- \(time, ...) UseMethod(generic = 'twilightPolygons')
 twilightPolygons.listof <- \(time, ...) {
   time |>
     lapply(FUN = twilightPolygons, ...) |>
-    do.call(what = 'rbind.data.frame', args = _)
+    do.call(what = 'rbind', args = _)
 }
 
 
@@ -176,10 +183,7 @@ twilightPolygons.default <- \(
   
   if (length(time) > 1L) {
     return(twilightPolygons.listof(
-      time = time, 
-      sza = sza, 
-      fillcolor = fillcolor, 
-      ...
+      time = time, sza = sza, fillcolor = fillcolor, ...
     ))
   }
   
@@ -196,7 +200,7 @@ twilightPolygons.default <- \(
     sza = sza, fillcolor = fillcolor, 
     SIMPLIFY = FALSE
   ) |>
-    do.call(what = 'rbind.data.frame', args = _)
+    do.call(what = 'rbind', args = _)
   
 }
 

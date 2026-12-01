@@ -2,6 +2,7 @@
 
 S3method(airtrip,data.frame)
 S3method(as.Date,POSIXltlist)
+S3method(as.POSIXct,POSIXltlist)
 S3method(as.POSIXltlist,airtrip)
 S3method(as.POSIXltlist,default)
 S3method(as.POSIXltlist,list)
@@ -19,8 +20,8 @@ S3method(lunarEquator_lon,default)
 S3method(lunarEquator_lon,listof)
 S3method(lunarNodePoint,default)
 S3method(lunarNodePoint,listof)
-S3method(lunarOrbitPolygon,POSIXltlist)
 S3method(lunarOrbitPolygon,default)
+S3method(lunarOrbitPolygon,listof)
 S3method(moving_dist2gc,listof)
 S3method(moving_dist2gc,matrix)
 S3method(moving_dist2gc,sf)
@@ -48,6 +49,10 @@ export(globe)
 export(globe_minimal)
 export(iata)
 export(moving_dist2gc)
+importFrom(dplyr,
+  group_by,
+  summarise
+)
 importFrom(geosphere,
   dist2gc,
   distGeo
@@ -70,8 +75,12 @@ importFrom(plotly,
   renderPlotly,
   toRGB
 )
+importFrom(rlang,.data)
 importFrom(scales,pal_hue)
 importFrom(sf,
+  st_as_sf,
+  st_cast,
+  st_combine,
   st_coordinates,
   st_geometry
 )

@@ -1,8 +1,7 @@
 
 # tzh is not very sure about
 # ?plotly::add_sf
-# as of as.Date('2026-11-29')
-# i.e., packageDate('plotly') # 2026-07-21
+# as of packageDate('plotly') # 2026-07-21
 
 
 
@@ -13,9 +12,9 @@
 #' 
 #' @param map an \CRANpkg{htmlwidgets} created by the function \link[plotly]{plot_geo}
 #' 
-#' @param time a \link[base]{POSIXct} object, default value is the return of \link[base]{Sys.time}
+#' @param time a \link[base]{POSIXt} object, default value is the return of \link[base]{Sys.time}
 #' 
-#' @param ... additional parameters, currently of no use
+#' @param ... additional parameters to be passed into unexported functions
 #' 
 #' @details
 #' The function [add_twilight()] adds the terminator, the civil, nautical and astronomical twilight, on top of [add_sunmoon()].
@@ -120,7 +119,7 @@ add_sunmoon <- \(
     ) |>
     add_markers( # ecliptic vs. Equator
       data = eclipticEquator_lon(time = time),
-      x = ~ lon, y = 0, text = ~ text,
+      x = ~ lon, y = ~ lat, text = ~ text,
       customdata = ~ incl,
       frame = ~ time, # len1(time) suppressed
       marker = ~ list(color = color),
@@ -129,7 +128,7 @@ add_sunmoon <- \(
     ) |>
     add_markers( # lunar vs. Equator
       data = lunarEquator_lon(time = time),
-      x = ~ lon, y = 0, text = ~ text,
+      x = ~ lon, y = ~ lat, text = ~ text,
       customdata = ~ incl,
       frame = ~ time, # len1(time) suppressed
       marker = ~ list(color = color),
