@@ -3,7 +3,7 @@
 solarZenithPolygon <- \(time, ...) UseMethod(generic = 'solarZenithPolygon')
 
 #' @export
-solarZenithPolygon.POSIXltlist <- \(time, ...) {
+solarZenithPolygon.listof <- \(time, ...) {
   time |>
     lapply(FUN = solarZenithPolygon, ...) |>
     do.call(what = 'rbind.data.frame', args = _)
@@ -21,7 +21,14 @@ solarZenithPolygon.default <- \(
   ...
 ) {
   
-  if (length(time) != 1L) stop()
+  if (length(time) > 1L) {
+    return(solarZenithPolygon.listof(
+      time = time, 
+      sza = sza,
+      n = n,
+      ...
+    ))
+  }
   
   if (!is.double(sza) || length(sza) != 1L || is.na(sza)) stop('sza must be double scalar')
   
@@ -151,7 +158,7 @@ hour_angle_seq <- \(sslat, sza, ...) {
 twilightPolygons <- \(time, ...) UseMethod(generic = 'twilightPolygons')
 
 #' @export
-twilightPolygons.POSIXltlist <- \(time, ...) {
+twilightPolygons.listof <- \(time, ...) {
   time |>
     lapply(FUN = twilightPolygons, ...) |>
     do.call(what = 'rbind.data.frame', args = _)
@@ -167,7 +174,14 @@ twilightPolygons.default <- \(
   ...
 ) {
   
-  if (length(time) != 1L) stop()
+  if (length(time) > 1L) {
+    return(twilightPolygons.listof(
+      time = time, 
+      sza = sza, 
+      fillcolor = fillcolor, 
+      ...
+    ))
+  }
   
   if (length(sza) != length(fillcolor)) {
     stop('`sza` and `fillcolor` must have same length')

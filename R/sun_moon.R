@@ -82,7 +82,7 @@ moonEmoji <- \(time = Sys.time(), ...) {
 eclipticPolygon <- \(time, ...) UseMethod(generic = 'eclipticPolygon')
 
 #' @export
-eclipticPolygon.POSIXltlist <- \(time, ...) {
+eclipticPolygon.listof <- \(time, ...) {
   time |>
     lapply(FUN = eclipticPolygon, ...) |>
     do.call(what = 'rbind.data.frame', args = _)
@@ -90,6 +90,14 @@ eclipticPolygon.POSIXltlist <- \(time, ...) {
 
 #' @export
 eclipticPolygon.default <- \(time = Sys.time(), n = 4L, ...) {
+  
+  if (length(time) > 1L) {
+    return(eclipticPolygon.listof(
+      time = time, 
+      n = n, 
+      ...
+    ))
+  }
   
   z <- time |>
     T2k() |>
@@ -170,7 +178,7 @@ lunarOrbitPolygon.default <- \(time = Sys.time(), n = 4L, ...) {
 eclipticEquator_lon <- \(time, ...) UseMethod(generic = 'eclipticEquator_lon')
 
 #' @export
-eclipticEquator_lon.POSIXltlist <- \(time, ...) {
+eclipticEquator_lon.listof <- \(time, ...) {
   time |>
     lapply(FUN = eclipticEquator_lon, ...) |>
     do.call(what = 'rbind.data.frame', args = _)
@@ -179,7 +187,12 @@ eclipticEquator_lon.POSIXltlist <- \(time, ...) {
 #' @export
 eclipticEquator_lon.default <- \(time = Sys.time(), ...) {
   
-  if (length(time) != 1L) stop()
+  if (length(time) > 1L) {
+    return(eclipticEquator_lon.listof(
+      time = time,
+      ...
+    ))
+  }
   
   z <- time |>
     T2k() |>
@@ -201,7 +214,7 @@ eclipticEquator_lon.default <- \(time = Sys.time(), ...) {
 lunarEquator_lon <- \(time, ...) UseMethod(generic = 'lunarEquator_lon')
 
 #' @export
-lunarEquator_lon.POSIXltlist <- \(time, ...) {
+lunarEquator_lon.listof <- \(time, ...) {
   time |>
     lapply(FUN = lunarEquator_lon, ...) |>
     do.call(what = 'rbind.data.frame', args = _)
@@ -210,7 +223,12 @@ lunarEquator_lon.POSIXltlist <- \(time, ...) {
 #' @export
 lunarEquator_lon.default <- \(time = Sys.time(), ...) {
   
-  if (length(time) != 1L) stop()
+  if (length(time) > 1L) {
+    return(lunarEquator_lon.listof(
+      time = time,
+      ...
+    ))
+  }
   
   z <- time |>
     T2k() |>
@@ -263,7 +281,7 @@ lunarEquator_lon.default <- \(time = Sys.time(), ...) {
 lunarNodePoint <- \(time, ...) UseMethod(generic = 'lunarNodePoint')
 
 #' @export
-lunarNodePoint.POSIXltlist <- \(time, ...) {
+lunarNodePoint.listof <- \(time, ...) {
   time |>
     lapply(FUN = lunarNodePoint, ...) |>
     do.call(what = 'rbind.data.frame', args = _)
@@ -272,7 +290,12 @@ lunarNodePoint.POSIXltlist <- \(time, ...) {
 #' @export
 lunarNodePoint.default <- \(time = Sys.time(), ...) {
   
-  if (length(time) != 1L) stop()
+  if (length(time) > 1L) {
+    return(lunarNodePoint.listof(
+      time = time, 
+      ...
+    ))
+  }
   
   tmp <- time |>
     T2k() |>
