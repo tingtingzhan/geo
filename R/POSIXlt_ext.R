@@ -104,6 +104,13 @@ format.POSIXltlist <- \(x, ...) {
     vapply(FUN = format, ..., FUN.VALUE = NA_character_)
 }
 
+# ?base::print.POSIXlt # so complicated?!
+#' @export
+print.POSIXltlist <- \(x, usetz = TRUE, ...) {
+  x |>
+    format.POSIXltlist(usetz = usetz, ...) |>
+    print()
+}
 
 
 #' @method as.double POSIXltlist
