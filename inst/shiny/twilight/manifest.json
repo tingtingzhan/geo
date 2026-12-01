@@ -778,7 +778,7 @@
         "Type": "Package",
         "Title": "Fun Projects with Earth",
         "Version": "0.1.0",
-        "Date": "2026-11-30",
+        "Date": "2026-12-01",
         "Description": "Earth rendered by 'plotly::plot_geo()'.",
         "Language": "en-US",
         "Encoding": "UTF-8",
@@ -795,16 +795,16 @@
         "RemoteRepo": "geo",
         "RemoteUsername": "tingtingzhan",
         "RemoteRef": "HEAD",
-        "RemoteSha": "2217437e237bc6fd5535917587a841fb94d54600",
+        "RemoteSha": "489e1bde01ba791889b31d2dc3eb779a25ee2dbe",
         "GithubRepo": "geo",
         "GithubUsername": "tingtingzhan",
         "GithubRef": "HEAD",
-        "GithubSHA1": "2217437e237bc6fd5535917587a841fb94d54600",
+        "GithubSHA1": "489e1bde01ba791889b31d2dc3eb779a25ee2dbe",
         "NeedsCompilation": "no",
-        "Packaged": "2026-12-01 15:29:58 UTC; tingtingzhan",
+        "Packaged": "2026-12-01 18:21:25 UTC; tingtingzhan",
         "Author": "Tingting Zhan [aut, cre]",
         "Maintainer": "Tingting Zhan <tingtingzhan@gmail.com>",
-        "Built": "R 4.6.2; ; 2026-12-01 15:29:58 UTC; unix"
+        "Built": "R 4.6.2; ; 2026-12-01 18:21:25 UTC; unix"
       }
     },
     "geosphere": {
