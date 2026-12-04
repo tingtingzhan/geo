@@ -91,7 +91,7 @@ add_sunmoon <- \(
       x = ~ lon, y = ~ lat, text = ~ text,
       customdata = ~ label,
       frame = ~ time, # len1(time) suppressed
-      hovertemplate = '%{customdata}: (%{lon:.3f}\u00b0, %{lat:.3f}\u00b0)<extra></extra>',
+      hovertemplate = '%{customdata}<extra></extra>',
       hoverlabel = ~ list(font = color, bordercolor = color)
     ) |>
     add_text( # Sub-Lunar Point
@@ -99,7 +99,7 @@ add_sunmoon <- \(
       x = ~ lon, y = ~ lat, text = ~ text,
       customdata = ~ label,
       frame = ~ time, # len1(time) suppressed
-      hovertemplate = '%{customdata}: (%{lon:.3f}\u00b0, %{lat:.3f}\u00b0)<extra></extra>',
+      hovertemplate = '%{customdata}<extra></extra>',
       hoverlabel = ~ list(font = color, bordercolor = color)
     ) |>
     add_paths( # ecliptic
@@ -120,28 +120,25 @@ add_sunmoon <- \(
     add_markers( # ecliptic vs. Equator
       data = eclipticEquator_lon(time = time),
       x = ~ lon, y = ~ lat, text = ~ text,
-      customdata = ~ incl,
       frame = ~ time, # len1(time) suppressed
       marker = ~ list(color = color),
-      hovertemplate = '%{text}\nLon: %{lon:.3f}\u00b0\n%{customdata}<extra></extra>',
+      hovertemplate = '%{text}<extra></extra>',
       hoverlabel = ~ list(font = color, bordercolor = color)
     ) |>
     add_markers( # lunar vs. Equator
       data = lunarEquator_lon(time = time),
       x = ~ lon, y = ~ lat, text = ~ text,
-      customdata = ~ incl,
       frame = ~ time, # len1(time) suppressed
       marker = ~ list(color = color),
-      hovertemplate = '%{text}\nLon: %{lon:.3f}\u00b0\n%{customdata}<extra></extra>',
+      hovertemplate = '%{text}<extra></extra>',
       hoverlabel = ~ list(font = color, bordercolor = color)
     ) |>
     add_markers( # ecliptic vs. lunar
       data = lunarNodePoint(time = time),
       x = ~ lon, y = ~ lat, text = ~ text,
-      customdata = ~ incl,
       frame = ~ time, # len1(time) suppressed
       marker = ~ list(color = color),
-      hovertemplate = '%{text}\n(%{lon:.3f}\u00b0, %{lat:.3f}\u00b0)\n%{customdata}<extra></extra>',
+      hovertemplate = '%{text}<extra></extra>',
       hoverlabel = ~ list(font = color, bordercolor = color)
     ) |>
     layout(

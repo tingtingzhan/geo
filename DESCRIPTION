@@ -2,14 +2,16 @@ Package: geo
 Type: Package
 Title: Fun Projects with Earth
 Version: 0.1.0
-Date: 2026-12-02
+Date: 2026-12-04
 Description: Earth rendered by 'plotly::plot_geo()'.
 Language: en-US
 Encoding: UTF-8
 License: GPL-2
 Authors@R: c(person(given = 'Tingting', family = 'Zhan', role = c('aut', 'cre'), email = 'tingtingzhan@gmail.com'))
 Depends: R (>= 4.6)
-Imports: dplyr, geosphere, htmlwidgets, lunar, matrixStats, oce, plotly, rlang, scales, sf, shiny
+Imports: dplyr, geosphere, htmlwidgets, lunar, matrixStats, oce, plotly, rlang, scales, sf, shiny, consec
+Remotes:
+  tingtingzhan/consec
 Suggests: testthat (>= 3.0.0), htmltools, leaflet, Rfast, microbenchmark
 Config/roxygen2/version: 8.1.2
 Config/roxygen2/markdown: TRUE

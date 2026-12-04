@@ -15,8 +15,8 @@ To convert an R object into an 'airtrip' object.
 \examples{
 data.frame(
  iata = c('JFK', 'LAX', 'PPT'),
- departure = c('2027-04-14 17:30', '2027-04-14 23:00', NA),
- arrival = c(NA, '2027-04-14 20:55', '2027-04-15 4:10')
+ arrival = c(NA, '2027-04-14 20:55', '2027-04-15 4:10'),
+ departure = c('2027-04-14 17:30', '2027-04-14 23:00', NA)
 ) |>
  airtrip()
 

@@ -49,6 +49,7 @@ export(globe)
 export(globe_minimal)
 export(iata)
 export(moving_dist2gc)
+importFrom(consec,cmod)
 importFrom(dplyr,
   group_by,
   summarise

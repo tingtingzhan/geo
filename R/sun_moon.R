@@ -11,14 +11,22 @@ subSolarPoint <- \(time = Sys.time(), sf = FALSE, ...) {
     T2k() |>
     celestial2k() |>
     with(expr = {
+      lon = sun_lon |>
+        .wrap(a = 180)
+      lat = sun_delta
       z <- data.frame(
-        lon = sun_lon |>
-          .wrap(a = 180) ,
-        lat = sun_delta,
+        lon = lon,
+        lat = lat,
         time = time |>
           format(usetz = TRUE),
         text = '\u2600\ufe0f', # sun emoji
-        label = 'Sun',
+        label = sprintf(
+          fmt = 'Sun: %s, %s',
+          lon |>
+            fmt_coords(type = 'lon'),
+          lat |>
+            fmt_coords(type = 'lat')
+        ),
         color = 'darkorange'
       )
       
@@ -46,22 +54,31 @@ subLunarPoint <- \(time = Sys.time(), sf = FALSE, ...) {
   # Important!!
   # mA$illuminatedFraction: does not tell wane vs. wax!!
   
-  sublunar_lon <- time |>
+  lon <- time |>
     T2k() |>
     celestial2k() |>
     with(expr = {
       mA$rightAscension - gmst
-    })
+    }) |>
+    .wrap(a = 180)
+  
+  lat <- mA$declination
+  
   
   z <- data.frame(
-    lon = sublunar_lon |>
-      .wrap(a = 180),
-    lat = mA$declination,
+    lon = lon,
+    lat = lat,
     time = time |>
       format(usetz = TRUE),
     text = moonEmoji(time = time),
-    label = 'Moon',
-    color = 'cornflowerblue'
+    label = sprintf(
+      fmt = 'Moon: %s, %s',
+      lon |>
+        fmt_coords(type = 'lon'),
+      lat |>
+        fmt_coords(type = 'lat')
+    ),
+      color = 'cornflowerblue'
   )
   
   if (!sf) return(z)
@@ -233,16 +250,22 @@ eclipticEquator_lon.default <- \(time = Sys.time(), sf = FALSE, ...) {
     T2k() |>
     celestial2k()
 
+  lon <- (- z$gast + c(0, 180)) |>
+    .wrap(a = 180)
+  
   z <- data.frame(
     time = time |>
       format(usetz = TRUE),
-    lon = (- z$gast + c(0, 180)) |>
-      .wrap(a = 180), 
+    lon = lon, 
     lat = 0,
     color = 'darkorange',
-    incl = z$obliquity |>
-      sprintf(fmt = '\u9ec4\u8d64\u4ea4\u89d2 %.3f\u00b0'),
-    text = c('Ascending', 'Descending')
+    text = sprintf(
+      fmt = '%s\n%s\n\u9ec4\u8d64\u4ea4\u89d2 %.3f\u00b0',
+      c('Ascending', 'Descending'),
+      lon |>
+        fmt_coords(type = 'lon'),
+      z$obliquity
+    )
   )
   
   if (!sf) return(z)
@@ -295,25 +318,26 @@ lunarEquator_lon.default <- \(time = Sys.time(), sf = FALSE, ...) {
       
       # Inclination of the Moon's orbit directly to Earth's equator (ranges ~18.3° to ~28.6°)
       lunarEquator_incl <- acos(cos(eps) * cos(i_moon_r) - sin(eps) * sin(i_moon_r) * cos(omega_r)) * 180 / pi
+
+      lon <- lon |>
+        .wrap(a = 180)
       
-      list(
-        lon = lon |>
-          .wrap(a = 180),
-        lunarEquator_incl = lunarEquator_incl
+      data.frame(
+        time = time |>
+          format(usetz = TRUE),
+        lon = lon,
+        lat = 0,
+        color = 'cornflowerblue',
+        text = sprintf(
+          fmt = '%s\n%s\n\u767d\u8d64\u4ea4\u89d2 %.3f\u00b0',
+          c('Ascending', 'Descending'),
+          lon |>
+            fmt_coords(type = 'lon'),
+          lunarEquator_incl
+        )
       )
-      
+
     })
-  
-  z <- data.frame(
-    time = time |>
-      format(usetz = TRUE),
-    lon = z$lon,
-    lat = 0,
-    color = 'cornflowerblue',
-    incl = z$lunarEquator_incl |>
-      sprintf(fmt = '\u767d\u8d64\u4ea4\u89d2 %.3f\u00b0'),
-    text = c('Ascending', 'Descending')
-  )
   
   if (!sf) return(z)
   
@@ -363,9 +387,15 @@ lunarNodePoint.default <- \(time = Sys.time(), sf = FALSE, ...) {
       format(usetz = TRUE),
     z,
     color = 'darkolivegreen',
-    incl = tmp$i_moon |>
-      sprintf(fmt = '\u9ec4\u767d\u4ea4\u89d2 %.3f\u00b0'),
-    text = c('Ascending', 'Descending')
+    text = sprintf(
+      fmt = '%s\n%s, %s\n\u9ec4\u767d\u4ea4\u89d2 %.3f\u00b0',
+      c('Ascending', 'Descending'),
+      z$lon |>
+        fmt_coords(type = 'lon'),
+      z$lat |>
+        fmt_coords(type = 'lat'),
+      tmp$i_moon
+    )
   )
   
   if (!sf) return(z)
