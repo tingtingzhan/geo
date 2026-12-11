@@ -21,7 +21,7 @@ solarZenithPolygon.default <- \(
   time = Sys.time(), 
   sza = pi/2, # sun at horizon
   n = if (abs(sza - pi/2) < .Machine$double.eps) 4L else 1001L, # only the terminator is a great circle!!
-  sf = FALSE,
+  sf = TRUE,
   ...
 ) {
   
@@ -36,7 +36,7 @@ solarZenithPolygon.default <- \(
   if ((sza < 0) || (sza > pi)) stop('`sza` out of range')
   
   ss <- time |>
-    subSolarPoint()
+    subSolarPoint(sf = FALSE)
   sslon <- ss$lon/180*pi
   sslat <- ss$lat/180*pi
   
@@ -178,12 +178,13 @@ twilightPolygons.default <- \(
   sza = (90 + c(0, 6, 12, 18)) / 180 * pi,
   fillcolor = (50 - 1 + seq_along(sza)) |>
     sprintf(fmt = 'rgba(0, 0, 0, .0%d)'),
+  text = c('terminator', 'civil', 'nautical', 'astronomical'),
   ...
 ) {
   
   if (length(time) > 1L) {
     return(twilightPolygons.listof(
-      time = time, sza = sza, fillcolor = fillcolor, ...
+      time = time, sza = sza, fillcolor = fillcolor, text = text, ...
     ))
   }
   
@@ -192,12 +193,13 @@ twilightPolygons.default <- \(
   }
   
   mapply(
-    FUN = \(sza, fillcolor) {
+    FUN = \(sza, fillcolor, text) {
       z <- solarZenithPolygon(time = time, sza = sza, ...)
       z$fillcolor <- fillcolor
+      z$text <- text
       return(z)
     }, 
-    sza = sza, fillcolor = fillcolor, 
+    sza = sza, fillcolor = fillcolor, text = text,
     SIMPLIFY = FALSE
   ) |>
     do.call(what = 'rbind', args = _)

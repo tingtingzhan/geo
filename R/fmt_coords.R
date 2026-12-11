@@ -8,8 +8,8 @@ fmt_coords <- \(x, type = c('lon', 'lat')) {
     cmod(e2 = consec:::dms, n = 3L)
   ifelse(
     test = x < 0,
-    yes = switch(type, lon = 'W', lat = 'S'),
-    no = switch(type, lon = 'E', lat = 'N')
+    yes = switch(type, lon = 'West', lat = 'South'),
+    no = switch(type, lon = 'East', lat = 'North')
   ) |>
     sprintf(fmt = '%s %s', z, . = _)
 }

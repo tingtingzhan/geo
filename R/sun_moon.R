@@ -5,7 +5,7 @@
 # @references
 # \url{https://en.wikipedia.org/wiki/Subsolar_point}
 #' @importFrom sf st_as_sf
-subSolarPoint <- \(time = Sys.time(), sf = FALSE, ...) {
+subSolarPoint <- \(time = Sys.time(), sf = TRUE, ...) {
   
   time |>
     T2k() |>
@@ -21,7 +21,7 @@ subSolarPoint <- \(time = Sys.time(), sf = FALSE, ...) {
           format(usetz = TRUE),
         text = '\u2600\ufe0f', # sun emoji
         label = sprintf(
-          fmt = 'Sun: %s, %s',
+          fmt = 'Sun\n%s\n%s',
           lon |>
             fmt_coords(type = 'lon'),
           lat |>
@@ -46,7 +46,7 @@ subSolarPoint <- \(time = Sys.time(), sf = FALSE, ...) {
 # 
 #' @importFrom oce moonAngle
 #' @importFrom sf st_as_sf
-subLunarPoint <- \(time = Sys.time(), sf = FALSE, ...) {
+subLunarPoint <- \(time = Sys.time(), sf = TRUE, ...) {
   
   mA <- time |>
     as.POSIXct(tz = 'UTC') |>
@@ -72,7 +72,7 @@ subLunarPoint <- \(time = Sys.time(), sf = FALSE, ...) {
       format(usetz = TRUE),
     text = moonEmoji(time = time),
     label = sprintf(
-      fmt = 'Moon: %s, %s',
+      fmt = 'Moon\n%s\n%s',
       lon |>
         fmt_coords(type = 'lon'),
       lat |>
@@ -121,7 +121,7 @@ eclipticPolygon.listof <- \(time, ...) {
 #' @importFrom rlang .data
 #' @importFrom sf st_as_sf st_combine st_cast
 #' @export
-eclipticPolygon.default <- \(time = Sys.time(), n = 4L, sf = FALSE, ...) {
+eclipticPolygon.default <- \(time = Sys.time(), n = 4L, sf = TRUE, ...) {
   
   if (length(time) > 1L) {
     return(eclipticPolygon.listof(
@@ -168,7 +168,7 @@ lunarOrbitPolygon.listof <- \(time, ...) {
 #' @importFrom rlang .data
 #' @importFrom sf st_as_sf st_combine st_cast
 #' @export
-lunarOrbitPolygon.default <- \(time = Sys.time(), n = 4L, sf = FALSE, ...) {
+lunarOrbitPolygon.default <- \(time = Sys.time(), n = 4L, sf = TRUE, ...) {
   
   if (length(time) > 1L) {
     return(lunarOrbitPolygon.listof(
@@ -238,7 +238,7 @@ eclipticEquator_lon.listof <- \(time, ...) {
 
 #' @importFrom sf st_as_sf
 #' @export
-eclipticEquator_lon.default <- \(time = Sys.time(), sf = FALSE, ...) {
+eclipticEquator_lon.default <- \(time = Sys.time(), sf = TRUE, ...) {
   
   if (length(time) > 1L) {
     return(eclipticEquator_lon.listof(
@@ -287,7 +287,7 @@ lunarEquator_lon.listof <- \(time, ...) {
 
 #' @importFrom sf st_as_sf
 #' @export
-lunarEquator_lon.default <- \(time = Sys.time(), sf = FALSE, ...) {
+lunarEquator_lon.default <- \(time = Sys.time(), sf = TRUE, ...) {
   
   if (length(time) > 1L) {
     return(lunarEquator_lon.listof(
@@ -361,7 +361,7 @@ lunarNodePoint.listof <- \(time, ...) {
 
 #' @importFrom sf st_as_sf
 #' @export
-lunarNodePoint.default <- \(time = Sys.time(), sf = FALSE, ...) {
+lunarNodePoint.default <- \(time = Sys.time(), sf = TRUE, ...) {
   
   if (length(time) > 1L) {
     return(lunarNodePoint.listof(
@@ -388,7 +388,7 @@ lunarNodePoint.default <- \(time = Sys.time(), sf = FALSE, ...) {
     z,
     color = 'darkolivegreen',
     text = sprintf(
-      fmt = '%s\n%s, %s\n\u9ec4\u767d\u4ea4\u89d2 %.3f\u00b0',
+      fmt = '%s\n%s\n%s\n\u9ec4\u767d\u4ea4\u89d2 %.3f\u00b0',
       c('Ascending', 'Descending'),
       z$lon |>
         fmt_coords(type = 'lon'),

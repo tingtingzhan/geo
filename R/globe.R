@@ -32,7 +32,7 @@ add_twilight <- \(
   
   map |>
     add_polygons(
-      data = twilightPolygons(time = time),
+      data = twilightPolygons(time = time, sf = FALSE),
       x = ~ lon, y = ~ lat, 
       frame = ~ time, # len1(time) suppressed
       line = list(width = 0), fillcolor = ~ fillcolor,
@@ -55,7 +55,7 @@ add_solarZenith <- \(
   
   map |>
     add_polygons(
-      data = solarZenithPolygon(time = time, ...),
+      data = solarZenithPolygon(time = time, sf = FALSE, ...),
       x = ~ lon, y = ~ lat, 
       frame = ~ time, # len1(time) suppressed
       line = list(width = 0), fillcolor = 'rgba(0, 0, 0, .051)',
@@ -87,7 +87,7 @@ add_sunmoon <- \(
   
   map |>
     add_text( # Sub-Solor Point
-      data = subSolarPoint(time = time),
+      data = subSolarPoint(time = time, sf = FALSE),
       x = ~ lon, y = ~ lat, text = ~ text,
       customdata = ~ label,
       frame = ~ time, # len1(time) suppressed
@@ -95,7 +95,7 @@ add_sunmoon <- \(
       hoverlabel = ~ list(font = color, bordercolor = color)
     ) |>
     add_text( # Sub-Lunar Point
-      data = subLunarPoint(time = time),
+      data = subLunarPoint(time = time, sf = FALSE),
       x = ~ lon, y = ~ lat, text = ~ text,
       customdata = ~ label,
       frame = ~ time, # len1(time) suppressed
@@ -103,7 +103,7 @@ add_sunmoon <- \(
       hoverlabel = ~ list(font = color, bordercolor = color)
     ) |>
     add_paths( # ecliptic
-      data = eclipticPolygon(time = time),
+      data = eclipticPolygon(time = time, sf = FALSE),
       x = ~ lon, y = ~ lat,
       frame = ~ time, # len1(time) suppressed
       line = ~ list(color = color, dash = 'dot', width = .5),
@@ -111,14 +111,14 @@ add_sunmoon <- \(
       hoverinfo = 'none'
     ) |>
     add_paths( # lunar orbit
-      data = lunarOrbitPolygon(time = time),
+      data = lunarOrbitPolygon(time = time, sf = FALSE),
       x = ~ lon, y = ~ lat,
       frame = ~ time, # len1(time) suppressed
       line = ~ list(color = color, dash = 'dot', width = .5),
       hoverinfo = 'none'
     ) |>
     add_markers( # ecliptic vs. Equator
-      data = eclipticEquator_lon(time = time),
+      data = eclipticEquator_lon(time = time, sf = FALSE),
       x = ~ lon, y = ~ lat, text = ~ text,
       frame = ~ time, # len1(time) suppressed
       marker = ~ list(color = color),
@@ -126,7 +126,7 @@ add_sunmoon <- \(
       hoverlabel = ~ list(font = color, bordercolor = color)
     ) |>
     add_markers( # lunar vs. Equator
-      data = lunarEquator_lon(time = time),
+      data = lunarEquator_lon(time = time, sf = FALSE),
       x = ~ lon, y = ~ lat, text = ~ text,
       frame = ~ time, # len1(time) suppressed
       marker = ~ list(color = color),
@@ -134,7 +134,7 @@ add_sunmoon <- \(
       hoverlabel = ~ list(font = color, bordercolor = color)
     ) |>
     add_markers( # ecliptic vs. lunar
-      data = lunarNodePoint(time = time),
+      data = lunarNodePoint(time = time, sf = FALSE),
       x = ~ lon, y = ~ lat, text = ~ text,
       frame = ~ time, # len1(time) suppressed
       marker = ~ list(color = color),
