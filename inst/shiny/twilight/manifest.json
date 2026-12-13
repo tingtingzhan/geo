@@ -435,7 +435,7 @@
         "Type": "Package",
         "Title": "Consecutive Arithmetic Procedures",
         "Version": "0.1.0",
-        "Date": "2026-12-04",
+        "Date": "2026-12-13",
         "Description": "Consecutive arithmetic procedures.",
         "Authors@R": "c(person(given = \"Tingting\", family = \"Zhan\", role = c(\"aut\", \"cre\"), email = \"tingtingzhan@gmail.com\"))",
         "Language": "en-US",
@@ -450,18 +450,17 @@
         "RemoteHost": "api.github.com",
         "RemoteRepo": "consec",
         "RemoteUsername": "tingtingzhan",
-        "RemotePkgRef": "tingtingzhan/consec",
         "RemoteRef": "HEAD",
-        "RemoteSha": "16760eebd2d112cbe8a540689e02fc99cc9ad2db",
+        "RemoteSha": "15de7127ececaeba52f9d62d4d29dead9612c998",
         "GithubRepo": "consec",
         "GithubUsername": "tingtingzhan",
         "GithubRef": "HEAD",
-        "GithubSHA1": "16760eebd2d112cbe8a540689e02fc99cc9ad2db",
+        "GithubSHA1": "15de7127ececaeba52f9d62d4d29dead9612c998",
         "NeedsCompilation": "no",
-        "Packaged": "2026-12-11 04:08:50 UTC; tingtingzhan",
+        "Packaged": "2026-12-13 23:12:09 UTC; tingtingzhan",
         "Author": "Tingting Zhan [aut, cre]",
         "Maintainer": "Tingting Zhan <tingtingzhan@gmail.com>",
-        "Built": "R 4.6.2; ; 2026-12-11 04:08:50 UTC; unix"
+        "Built": "R 4.6.2; ; 2026-12-13 23:12:09 UTC; unix"
       }
     },
     "cpp11": {
@@ -894,16 +893,16 @@
         "RemoteRepo": "geo",
         "RemoteUsername": "tingtingzhan",
         "RemoteRef": "HEAD",
-        "RemoteSha": "a86c0c155ce507f9ef6fee7980d30ec4e17bc6f9",
+        "RemoteSha": "178cec6fe0187c9f0a7c97653fe5cf6cdfcf8e6a",
         "GithubRepo": "geo",
         "GithubUsername": "tingtingzhan",
         "GithubRef": "HEAD",
-        "GithubSHA1": "a86c0c155ce507f9ef6fee7980d30ec4e17bc6f9",
+        "GithubSHA1": "178cec6fe0187c9f0a7c97653fe5cf6cdfcf8e6a",
         "NeedsCompilation": "no",
-        "Packaged": "2026-12-13 18:28:11 UTC; tingtingzhan",
+        "Packaged": "2026-12-13 23:12:10 UTC; tingtingzhan",
         "Author": "Tingting Zhan [aut, cre]",
         "Maintainer": "Tingting Zhan <tingtingzhan@gmail.com>",
-        "Built": "R 4.6.2; ; 2026-12-13 18:28:11 UTC; unix"
+        "Built": "R 4.6.2; ; 2026-12-13 23:12:10 UTC; unix"
       }
     },
     "geosphere": {
