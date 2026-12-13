@@ -5,7 +5,7 @@ fmt_coords <- \(x, type = c('lon', 'lat')) {
   type <- match.arg(type)
   z <- x |>
     abs() |>
-    cmod(e2 = consec:::dms, n = 3L) |>
+    cmod(e2 = consec:::dms) |>
     format()
   ifelse(
     test = x < 0,
