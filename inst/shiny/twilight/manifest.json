@@ -533,7 +533,7 @@
         "Package": "curl",
         "Type": "Package",
         "Title": "A Modern and Flexible Web Client for R",
-        "Version": "8.2.0",
+        "Version": "8.3.0",
         "Authors@R": "c(\n    person(\"Jeroen\", \"Ooms\", role = c(\"aut\", \"cre\"), email = \"jeroenooms@gmail.com\",\n      comment = c(ORCID = \"0000-0002-4035-0289\")),\n    person(\"Hadley\", \"Wickham\", role = \"ctb\"),\n    person(\"Posit Software, PBC\", role = \"cph\"))",
         "Description": "Bindings to 'libcurl' <https://curl.se/libcurl/> for performing fully\n    configurable HTTP/FTP requests where responses can be processed in memory, on\n    disk, or streaming via the callback or connection interfaces. Some knowledge\n    of 'libcurl' is recommended; for a more-user-friendly web client see the \n    'httr2' package which builds on this package with http specific tools and logic.",
         "License": "MIT + file LICENSE",
@@ -547,13 +547,12 @@
         "Language": "en-US",
         "Config/roxygen2/version": "8.0.0",
         "NeedsCompilation": "yes",
-        "Packaged": "2026-11-23 18:28:09 UTC; jeroen",
+        "Packaged": "2026-12-10 18:09:42 UTC; jeroen",
         "Author": "Jeroen Ooms [aut, cre] (ORCID: <https://orcid.org/0000-0002-4035-0289>),\n  Hadley Wickham [ctb],\n  Posit Software, PBC [cph]",
         "Maintainer": "Jeroen Ooms <jeroenooms@gmail.com>",
         "Repository": "CRAN",
-        "Date/Publication": "2026-11-23 21:50:08 UTC",
-        "Built": "R 4.6.1; aarch64-apple-darwin23; 2026-11-23 23:37:14 UTC; unix",
-        "Archs": "curl.so.dSYM"
+        "Date/Publication": "2026-12-11 17:42:06 UTC",
+        "Built": "R 4.6.2; aarch64-apple-darwin23; 2026-12-11 19:26:04 UTC; unix"
       }
     },
     "data.table": {
@@ -877,7 +876,7 @@
         "Type": "Package",
         "Title": "Fun Projects with Earth",
         "Version": "0.1.0",
-        "Date": "2026-12-11",
+        "Date": "2026-12-13",
         "Description": "Earth rendered by 'plotly::plot_geo()'.",
         "Language": "en-US",
         "Encoding": "UTF-8",
@@ -895,16 +894,16 @@
         "RemoteRepo": "geo",
         "RemoteUsername": "tingtingzhan",
         "RemoteRef": "HEAD",
-        "RemoteSha": "9b9228347a0367c573d44ec02bc9e7840fe0e863",
+        "RemoteSha": "a86c0c155ce507f9ef6fee7980d30ec4e17bc6f9",
         "GithubRepo": "geo",
         "GithubUsername": "tingtingzhan",
         "GithubRef": "HEAD",
-        "GithubSHA1": "9b9228347a0367c573d44ec02bc9e7840fe0e863",
+        "GithubSHA1": "a86c0c155ce507f9ef6fee7980d30ec4e17bc6f9",
         "NeedsCompilation": "no",
-        "Packaged": "2026-12-11 14:57:01 UTC; tingtingzhan",
+        "Packaged": "2026-12-13 18:28:11 UTC; tingtingzhan",
         "Author": "Tingting Zhan [aut, cre]",
         "Maintainer": "Tingting Zhan <tingtingzhan@gmail.com>",
-        "Built": "R 4.6.2; ; 2026-12-11 14:57:01 UTC; unix"
+        "Built": "R 4.6.2; ; 2026-12-13 18:28:11 UTC; unix"
       }
     },
     "geosphere": {
