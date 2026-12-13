@@ -1,6 +1,21 @@
 .DS_Store
+
+.gitignore
+
+.obsidian/
+_ignore/
+
 CRAN-SUBMISSION
+.Rbuildignore
 *.Rproj
+
+*.zip
+
+vignettes/*_files/
+/.quarto/
+**/*.quarto_ipynb
+
+
 
 # History files
 .Rhistory
@@ -51,5 +66,4 @@ po/*~
 
 # RStudio Connect folder
 rsconnect/
-inst/doc
 .positai
