@@ -8,9 +8,9 @@ packageDate('lutz') # 2023-10-17
 rm(list = ls(all.names = TRUE))
 
 source('./inst/extR/datahub.R')
-source('./inst/extR/ip2location.R')
-source('./inst/extR/plotly.R')
-source('./inst/extR/tayljordan.R')
+#source('./inst/extR/ip2location.R')
+#source('./inst/extR/plotly.R')
+#source('./inst/extR/tayljordan.R')
 # EPSG:4326 is the standard authority code for the WGS84 (World Geodetic System 1984)
 
 if (FALSE) {

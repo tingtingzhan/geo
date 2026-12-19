@@ -41,10 +41,10 @@ iata_int <- \(x) {
   
   id <- x |>
     toupper() |>
-    match(table = airports_ip2location$iata, nomatch = NA_integer_)
+    match(table = airports_datahub$iata, nomatch = NA_integer_)
   if (anyNA(id)) stop('must use IATA code')
   
-  z <- airports_ip2location[id, , drop = FALSE]
+  z <- airports_datahub[id, , drop = FALSE]
   class(z) <- c('iata', class(z))
   return(z)
   
