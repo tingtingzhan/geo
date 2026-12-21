@@ -5,7 +5,7 @@ airports_datahub = 'https://raw.githubusercontent.com/datasets/airport-codes/mas
   read.csv(na.strings = '', stringsAsFactors = FALSE) |> # 'NA' indicate 'North America'
   # dim(.) # 85884
   subset.data.frame(
-    subset = !is.na(iata_code) & !is.na(municipality) & (type %in% c('large_airport', 'medium_airport')) & !endsWith(name, suffix = 'Air Base')
+    subset = !is.na(iata_code) & !is.na(municipality) & (type %in% 'large_airport') & !endsWith(name, suffix = 'Air Base')
   ) |>
   # dim(.) # 4348
   within.data.frame(expr = {

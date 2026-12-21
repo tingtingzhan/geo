@@ -3,22 +3,23 @@ library(leaflet)
 
 
 expect_no_error(object = {
-  trip1 = 'EWR-PHL-JFK-IAD' |> 
+  trip1 = 'NRT-HNL-YVR' |> 
     iata()
-  trip1
+  print(trip1)
 })
 
 
 expect_no_error(object = {
-  trip2 = 'EWR-PHL-JFK-IAD, DFW-IAH' |> 
-    iata()
-  trip2
+  'CTU-PEK-ICN-JFK, EWR-IAH-LIM' |> 
+    iata() |>
+    print()
 })
 
 
 expect_no_error(object = {
   trip1 |>
-    moving_dist2gc()
+    moving_dist2gc() |>
+    print()
 })
 
 
@@ -28,7 +29,8 @@ expect_no_error(object = {
   iata('JFK-EWR-PHL-BWI-IAD')[[1L]] |> 
     leaflet() |>
     addTiles() |>
-    addMarkers(popup = ~ shortnm)
+    addMarkers(popup = ~ shortnm) |>
+    print()
 })
 
 
